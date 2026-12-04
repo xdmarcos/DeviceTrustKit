@@ -132,6 +132,13 @@ SSL pinning, jailbreak checks and pentest remediation. What I had *not* done:
   each, so OS vs. hardware is not separated yet. The leaf certificate (Apple-signed) also carries
   the OS version (`26.7.3`, `27.2.1`) and platform (`iphoneos`): a server can compare it with the
   SDK's self-reported `osVersion`, which a hooked app could fake.
+- **Go verifier (`verifier/`):** both device attestations verify against the pinned Apple App
+  Attestation root (SHA-256 `1C:B9:82:3B…C9:32`, downloaded from apple.com and cross-checked with
+  `openssl verify`). Three practical points: the leaf certificate is valid for about three days, so
+  replay tests must pin the verification time to the capture time; the parser has to accept the
+  iOS 27 authData extensions yet still reject trailing bytes; and the leaf's extended key usage is
+  Apple-specific, so Go's `x509.Verify` needs `ExtKeyUsageAny`. The CBOR decoder is about 100 lines
+  because Go's standard library has none.
 - **Binary size (v0.1.0):** 148 KB for the device slice (arm64), 276 KB for the simulator
   slice (arm64 + x86_64), with library evolution on.
 

@@ -74,16 +74,16 @@ and say so.
 
 ## State at handoff (2026-12-04)
 
-- Done and verified on device (iPhone 11 Pro Max, iOS 26.7.3): 1.5 debugger, 2.1 reinstall,
-  2.6 screen capture. Done: 1.1-1.4, 2.4 XCFramework, 2.5 CI, publish.
-- The cryptid fix, screen-capture and reinstall-fix commits are pushed to `origin/main`.
-  Check `git status -sb` for anything newer that isn't.
-- Not yet checked: a plain relaunch (no delete) should report `reinstallDetected: false`.
-- **Next item: 2.2 App Attest on device.** User runs DemoApp on the iPhone, taps *Run App Attest*,
-  pastes the status line. Expect "Attested key … (N bytes)". Then interpret: success, or the error
-  (e.g. unsupported, entitlement / provisioning problem). Optional follow-up: a small Go verifier.
-- Then, in order: 1.6 Frida Gadget, 2.3 behavior capture + Instruments, the AI-assisted dump
-  comparison (all of `docs/signal-dumps/`), second device / second iOS version, the Publish
-  "Findings" lines.
+- Done and verified on device: 1.5 debugger, 2.1 reinstall, 2.6 screen capture (iPhone 11 Pro Max,
+  iOS 26.7.3); second device and iOS version (iPhone 16 Pro Max, iOS 27.2.1: dumps identical except
+  model and OS, reinstall re-verified); 2.2 App Attest on both phones. Done: 1.1-1.4, 2.4 XCFramework,
+  2.5 CI, publish, Go verifier (`verifier/`, run `go test ./...` there; Go installed with Homebrew).
+- DemoApp has *Copy attestation* (JSON: keyID, challenge, attestation object, base64). Feed it to
+  `go run ./cmd/verify-attestation -app-id <team>.<bundle id>` within ~3 days of capture.
+- Check `git status -sb` for commits not yet pushed.
+- Optional App Attest follow-ups: assertions (`generateAssertion` + counter), persisting the key ID.
+- Next, in order: 1.6 Frida Gadget, 2.3 behavior capture + Instruments, the AI-assisted dump
+  comparison (all of `docs/signal-dumps/`; still missing a simulator dump and the Frida dump),
+  the Publish "Findings" lines.
 - The DemoApp shows `identifierForVendor` (added for the 2.1 diagnosis). Keep it: it's useful
   for future identity checks.

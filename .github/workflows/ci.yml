@@ -16,3 +16,21 @@ jobs:
           xcodebuild test -scheme DeviceTrustKit -destination "platform=iOS Simulator,name=$DEST"
       - name: Build XCFramework and report binary size
         run: ./scripts/build-xcframework.sh
+
+  verifier:
+    # Server-side App Attest verifier (Go, standard library only). Fixtures are the
+    # attestations in docs/signal-dumps/, so no secrets or network access are needed.
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: verifier
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: verifier/go.mod
+          cache: false # no dependencies to cache
+      - name: Check formatting
+        run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+      - run: go vet ./...
+      - run: go test -v ./...

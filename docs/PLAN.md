@@ -46,8 +46,12 @@ XCFramework script, CI); everything below marked `[x]` is built and verified.
       attestation object (`docs/signal-dumps/iphone16-ios27-app-attest.txt`). Also verified on iPhone
       11 Pro Max, iOS 26.7.3 (5770 bytes, `docs/signal-dumps/iphone11-ios26-app-attest.json`).
       Full export for the verifier: `docs/signal-dumps/iphone16-ios27-app-attest.json`.
-- [ ] Optional: a ~100-line Go verifier for the attestation object (covers the posting's Go
+- [x] Optional: a Go verifier for the attestation object (covers the posting's Go
       nice-to-have). Until a server verifies it, the object proves nothing.
+      Done 2026-12-04: `verifier/` (standard library only, Go 1.27.4). Apple's nine checks plus
+      COSE key == leaf key; both device attestations verify, tests cover a replayed challenge,
+      another app, wrong environment, another key ID, expired leaf, truncated and tampered data.
+      Not done: assertions (per-request `generateAssertion` + counter), receipt / fraud metric.
 - [ ] **2.3 Behavior capture.** Tap around the demo, refresh the snapshot, check touch samples.
       Measure battery/CPU cost with Instruments (Energy Log, Time Profiler) and record the numbers.
 - [x] **2.4 XCFramework.** `scripts/build-xcframework.sh`: device + simulator slices, library
