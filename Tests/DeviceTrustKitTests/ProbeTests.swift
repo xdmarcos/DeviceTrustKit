@@ -139,6 +139,36 @@ struct DeviceIdentityTests {
         #expect(after.installID == before.installID)
         #expect(after.reinstallDetected)
     }
+
+    /// Regression (found on device 2026-12-04): the first `collectSignals()` after a reinstall
+    /// consumed the flag, and the next call in the same launch reported `false`.
+    @Test func reinstallIsReportedByEveryCallInTheLaunch() async {
+        let store = InMemoryStore()
+        func launch() -> LaunchIdentity { LaunchIdentity(identity: DeviceIdentity(store: store)) }
+        func collect(_ identity: LaunchIdentity, vendorID: String) async -> DeviceSignals {
+            await DeviceTrust.collectSignals(
+                environment: .clean(), identity: identity, vendorID: vendorID,
+                osVersion: "27.0", screenCaptured: false)
+        }
+
+        let firstInstall = launch()
+        #expect(await !collect(firstInstall, vendorID: "V1").reinstallDetected)
+
+        let afterReinstall = launch() // IDFV reset on uninstall, Keychain survived
+        #expect(await collect(afterReinstall, vendorID: "V2").reinstallDetected)
+        #expect(await collect(afterReinstall, vendorID: "V2").reinstallDetected)
+
+        let nextLaunch = launch()
+        #expect(await !collect(nextLaunch, vendorID: "V2").reinstallDetected)
+    }
+
+    @Test func missingVendorIDIsNotCachedForTheLaunch() {
+        let store = InMemoryStore()
+        _ = DeviceIdentity(store: store).resolve(currentVendorID: "V1")
+        let identity = LaunchIdentity(identity: DeviceIdentity(store: store))
+        #expect(!identity.resolve(currentVendorID: nil).reinstallDetected) // before first unlock
+        #expect(identity.resolve(currentVendorID: "V2").reinstallDetected)
+    }
 }
 
 @Suite("Public schema")
@@ -146,7 +176,7 @@ struct SchemaTests {
     @Test func signalsRoundTripThroughJSON() async throws {
         let signals = await DeviceTrust.collectSignals(
             environment: .clean(),
-            identity: DeviceIdentity(store: InMemoryStore()),
+            identity: LaunchIdentity(identity: DeviceIdentity(store: InMemoryStore())),
             vendorID: "V1",
             osVersion: "27.0",
             screenCaptured: false

@@ -24,6 +24,11 @@ struct ContentView: View {
                             .buttonStyle(.bordered)
                     }
 
+                    // Diagnostic for plan item 2.1: does iOS reset the IDFV when this app is deleted?
+                    Text("identifierForVendor: \(UIDevice.current.identifierForVendor?.uuidString ?? "nil")")
+                        .font(.system(.caption, design: .monospaced))
+                        .textSelection(.enabled)
+
                     Text(signalsJSON)
                         .font(.system(.footnote, design: .monospaced))
                         .textSelection(.enabled)

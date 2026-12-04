@@ -10,7 +10,7 @@ XCFramework script, CI); everything below marked `[x]` is built and verified.
 - [x] **1.2 Probes.** Jailbreak (rootless + classic paths, sandbox write, `DYLD_INSERT_LIBRARIES`),
       hooking (dyld images, frida-server port), debugger (`P_TRACED`), simulator, repackaging
       (`embedded.mobileprovision`, `cryptid`).
-- [x] **1.3 Tests.** `ProbeEnvironment` injection; 15 Swift Testing test cases (incl. Mach-O parsing), all passing on the
+- [x] **1.3 Tests.** `ProbeEnvironment` injection; 17 Swift Testing test cases (incl. Mach-O parsing and reinstall regressions), all passing on the
       iOS Simulator.
 - [x] **1.4 Demo app.** `DemoApp/DemoApp.xcodeproj`: shows signals as JSON, copy button, App
       Attest button, touch counter. Runs on the simulator.
@@ -31,8 +31,11 @@ XCFramework script, CI); everything below marked `[x]` is built and verified.
 
 ## Weekend 2: identity, attestation, behavior, distribution
 
-- [ ] **2.1 Reinstall detection on device.** Install, collect (note `installID`), delete the app,
+- [x] **2.1 Reinstall detection on device.** Install, collect (note `installID`), delete the app,
       reinstall, collect again. Expect the same `installID` and `reinstallDetected: true`.
+      2026-12-04: `installID` survived, IDFV changed, but the flag read `false`: SDK bug (see
+      SPIKE.md), fixed with a per-launch cache. Verified after the fix: same `installID`, new IDFV,
+      `reinstallDetected: true` on repeated collects (iPhone 11 Pro Max, iOS 26.7.3).
 - [ ] **2.2 App Attest on device.** Set your development team on the DemoApp target (the
       entitlement is already in `DemoApp.entitlements`), run on a real device, tap *Run App Attest*.
       Optional: a ~100-line Go verifier for the attestation object (covers the posting's Go

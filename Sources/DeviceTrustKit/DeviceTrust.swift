@@ -6,12 +6,15 @@ import UIKit
 public enum DeviceTrust {
     public static let sdkVersion = "0.1.0"
 
+    /// One identity resolution per process, shared by every `collectSignals()` call.
+    static let launchIdentity = LaunchIdentity(identity: DeviceIdentity(store: KeychainStore(service: "dev.devicetrustkit")))
+
     /// Collects one snapshot of integrity, identity and context signals.
     @MainActor
     public static func collectSignals() async -> DeviceSignals {
         await collectSignals(
             environment: .live,
-            identity: DeviceIdentity(store: KeychainStore(service: "dev.devicetrustkit")),
+            identity: launchIdentity,
             vendorID: UIDevice.current.identifierForVendor?.uuidString,
             osVersion: UIDevice.current.systemVersion,
             screenCaptured: ScreenCaptureProbe.isCaptured()
@@ -35,7 +38,7 @@ public enum DeviceTrust {
     // Internal seam for tests.
     static func collectSignals(
         environment env: ProbeEnvironment,
-        identity: DeviceIdentity,
+        identity: LaunchIdentity,
         vendorID: String?,
         osVersion: String,
         screenCaptured: Bool

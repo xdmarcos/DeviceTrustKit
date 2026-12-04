@@ -1,0 +1,22 @@
+{
+  "collectedAt" : "2026-12-04T12:53:47Z",
+  "debuggerAttached" : true,
+  "hardwareModel" : "iPhone12,5",
+  "hookIndicators" : [
+
+  ],
+  "installID" : "E5851C63-B522-4AE2-8C41-1ECBC5A46CE5",
+  "isSimulator" : false,
+  "jailbreakIndicators" : [
+    "dyld-insert-libraries"
+  ],
+  "osVersion" : "26.7.3",
+  "reinstallDetected" : false,
+  "repackagingIndicators" : [
+    "embedded-provisioning-profile",
+    "unencrypted-main-binary"
+  ],
+  "schemaVersion" : 1,
+  "screenCaptured" : false,
+  "sdkVersion" : "0.1.0"
+}

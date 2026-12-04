@@ -33,7 +33,7 @@ SSL pinning, jailbreak checks and pentest remediation. What I had *not* done:
 4. **Additive schema.** `DeviceSignals.schemaVersion` only ever grows; fields are added,
    never renamed or removed.
 5. **Testable probes.** Every system call goes through `ProbeEnvironment`, so each probe
-   is a pure function with injected fakes (Swift Testing: 15 test cases, including a
+   is a pure function with injected fakes (Swift Testing: 17 test cases, including a
    parameterized hooking-image test and Mach-O parsing on a synthetic header).
 6. **Privacy and battery first in behavior capture.** Touch samples keep timing,
    pressure and contact size only, never coordinates or content. Motion is pull-based at
@@ -89,6 +89,17 @@ SSL pinning, jailbreak checks and pentest remediation. What I had *not* done:
   selection (executable not at index 0) and the load-command parsing on a synthetic header.
   Verified on device: the Xcode-launched run now reports `unencrypted-main-binary`
   (`docs/signal-dumps/device-xcode-after-cryptid-fix.json`).
+- **Identity bug found on device (reinstall flag):** after delete and reinstall, the Keychain
+  `installID` survived and `identifierForVendor` changed (`054E6598…` → `D3450BF6…`), exactly as
+  designed, yet the JSON said `reinstallDetected: false` (`docs/signal-dumps/device-after-reinstall.json`).
+  `DeviceIdentity.resolve()` compares the stored vendor ID with the current one and then stores the
+  current one, so only the first call after a reinstall sees the change. The demo collects on launch,
+  so a second collect already said `false`. In a host app that collects at launch, login and payment,
+  the server would only see the reinstall on the first payload.
+  Fixed: `LaunchIdentity` resolves once per process and every call in that launch reports the same
+  answer (an early nil IDFV, before first unlock, is not cached). New tests cover repeated calls,
+  the next launch, and the nil case. Verified on device: after another delete and reinstall
+  (IDFV `E1F146AF…`), repeated collects all report `true` (`docs/signal-dumps/device-after-reinstall-fixed.json`).
 - **Binary size (v0.1.0):** 148 KB for the device slice (arm64), 276 KB for the simulator
   slice (arm64 + x86_64), with library evolution on.
 
