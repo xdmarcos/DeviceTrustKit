@@ -7,3 +7,6 @@ xcuserdata/
 .swiftpm/
 # Frida Gadget is downloaded locally for debug testing, never committed
 DemoApp/Frida/
+
+# Personal Claude Code context
+CLAUDE.local.md
