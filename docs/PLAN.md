@@ -44,7 +44,8 @@ XCFramework script, CI); everything below marked `[x]` is built and verified.
 - [x] **2.5 CI.** `.github/workflows/ci.yml`: tests on the iOS Simulator, builds the XCFramework
       and prints binary size. First GitHub run passed on 2026-12-04 (`macos-latest` runner:
       Xcode 26.6, iPhone 17 Pro simulator), so the package builds and tests on Xcode 26 as well as 27.2.
-- [ ] **2.6 Screen capture.** Start a screen recording on device and confirm `screenCaptured: true`.
+- [x] **2.6 Screen capture.** Start a screen recording on device and confirm `screenCaptured: true`.
+      Verified 2026-12-04 (iPhone 11 Pro Max, iOS 26.7.3; `docs/signal-dumps/device-screen-recording.json`).
 
 ## AI-assisted investigation (run alongside both weekends)
 
