@@ -33,8 +33,8 @@ SSL pinning, jailbreak checks and pentest remediation. What I had *not* done:
 4. **Additive schema.** `DeviceSignals.schemaVersion` only ever grows; fields are added,
    never renamed or removed.
 5. **Testable probes.** Every system call goes through `ProbeEnvironment`, so each probe
-   is a pure function with injected fakes (9 Swift Testing tests, including a
-   parameterized hooking-image test).
+   is a pure function with injected fakes (Swift Testing: 15 test cases, including a
+   parameterized hooking-image test and Mach-O parsing on a synthetic header).
 6. **Privacy and battery first in behavior capture.** Touch samples keep timing,
    pressure and contact size only, never coordinates or content. Motion is pull-based at
    10 Hz instead of a 100 Hz handler.
@@ -67,6 +67,28 @@ SSL pinning, jailbreak checks and pentest remediation. What I had *not* done:
   `.framework` with no `Modules/` folder, so consumers get `no such module`. The build
   script copies the generated `.swiftmodule` (public `.swiftinterface` only) into each slice,
   verified by type-checking an external consumer against both slices.
+- **Dynamic SDK not embedded = crash on device only:** the product is `type: .dynamic`. Adding the
+  local package to the demo app linked it but did not embed it, so the first launch on a real
+  iPhone crashed at startup (dyld could not load `DeviceTrustKit.framework`). The simulator hid
+  this, because Xcode lets a simulator app load frameworks straight from DerivedData. Fixed with
+  **Embed & Sign** (an "Embed Frameworks" copy phase with code-sign-on-copy). Lesson for an SDK
+  vendor: the integration guide must say "Embed & Sign" for a dynamic framework, or ship a static
+  one, and a device smoke test belongs in the release checklist.
+- **Xcode runs look like injection:** launched from Xcode, the device reports
+  `dyld-insert-libraries` under `jailbreakIndicators`, because Xcode injects its own debugging
+  helpers (e.g. the Main Thread Checker) through `DYLD_INSERT_LIBRARIES`. Launched from the home
+  screen, the indicator disappears. On a real device, a debug session and a tweak injection share
+  this signal, so it only means something together with `debuggerAttached` and build context.
+- **Probe bug found on device (cryptid):** the development binary is unencrypted (`otool`:
+  `cryptid 0`), yet `unencrypted-main-binary` was missing in the Xcode-launched run and present in
+  the home-screen run. `MachOInspector.mainBinaryCryptID()` reads `_dyld_get_image_header(0)` and
+  assumes image 0 is the main executable; with libraries injected that assumption breaks, so the
+  probe silently returns nothing. An attacker who injects a library would get the same blind spot.
+  Unit tests could not catch it because `ProbeEnvironment` fakes the cryptid value.
+  Fixed: the probe now picks the image whose Mach-O file type is `MH_EXECUTE`; new tests cover the
+  selection (executable not at index 0) and the load-command parsing on a synthetic header.
+  Verified on device: the Xcode-launched run now reports `unencrypted-main-binary`
+  (`docs/signal-dumps/device-xcode-after-cryptid-fix.json`).
 - **Binary size (v0.1.0):** 148 KB for the device slice (arm64), 276 KB for the simulator
   slice (arm64 + x86_64), with library evolution on.
 

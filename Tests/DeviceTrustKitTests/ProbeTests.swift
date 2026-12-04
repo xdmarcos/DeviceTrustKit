@@ -1,4 +1,5 @@
 import Foundation
+import MachO
 import Testing
 @testable import DeviceTrustKit
 
@@ -70,6 +71,52 @@ struct IntegrityProbeTests {
         env.hasEmbeddedProvisioningProfile = { true }
         env.mainBinaryCryptID = { 0 }
         #expect(EnvironmentProbe.repackagingIndicators(env) == ["embedded-provisioning-profile", "unencrypted-main-binary"])
+    }
+}
+
+@Suite("Mach-O inspection")
+struct MachOInspectorTests {
+    /// Regression (found on device 2026-12-04): with libraries injected, image 0 was not the app,
+    /// so the cryptid probe read the wrong image and `unencrypted-main-binary` went missing.
+    @Test func mainExecutableIsFoundByFileTypeNotByPosition() {
+        let dylib = UInt32(MH_DYLIB), executable = UInt32(MH_EXECUTE)
+        #expect(MachOInspector.mainExecutableIndex(fileTypes: [dylib, dylib, executable, dylib]) == 2)
+        #expect(MachOInspector.mainExecutableIndex(fileTypes: [executable, dylib]) == 0)
+        #expect(MachOInspector.mainExecutableIndex(fileTypes: [dylib, dylib]) == nil)
+    }
+
+    @Test(arguments: [UInt32(0), 1])
+    func cryptIDIsReadFromEncryptionLoadCommand(cryptid: UInt32) {
+        var image = SyntheticImage()
+        image.encryption.cryptid = cryptid
+        #expect(image.withHeader(MachOInspector.cryptID(of:)) == cryptid)
+    }
+
+    @Test func imageWithoutEncryptionCommandHasNoCryptID() {
+        var image = SyntheticImage()
+        image.encryption.cmd = UInt32(LC_UUID)
+        #expect(image.withHeader(MachOInspector.cryptID(of:)) == nil)
+    }
+}
+
+/// A minimal 64-bit Mach-O header followed by one encryption load command, laid out in memory.
+private struct SyntheticImage {
+    var header = mach_header_64(
+        magic: MH_MAGIC_64, cputype: CPU_TYPE_ARM64, cpusubtype: 0, filetype: UInt32(MH_EXECUTE),
+        ncmds: 1, sizeofcmds: UInt32(MemoryLayout<encryption_info_command_64>.size), flags: 0, reserved: 0)
+    var encryption = encryption_info_command_64(
+        cmd: UInt32(LC_ENCRYPTION_INFO_64), cmdsize: UInt32(MemoryLayout<encryption_info_command_64>.size),
+        cryptoff: 16384, cryptsize: 16384, cryptid: 1, pad: 0)
+
+    func withHeader<R>(_ body: (UnsafePointer<mach_header>) -> R) -> R {
+        let headerSize = MemoryLayout<mach_header_64>.size
+        let buffer = UnsafeMutableRawPointer.allocate(
+            byteCount: headerSize + MemoryLayout<encryption_info_command_64>.size,
+            alignment: MemoryLayout<mach_header_64>.alignment)
+        defer { buffer.deallocate() }
+        buffer.storeBytes(of: header, as: mach_header_64.self)
+        buffer.storeBytes(of: encryption, toByteOffset: headerSize, as: encryption_info_command_64.self)
+        return body(buffer.assumingMemoryBound(to: mach_header.self))
     }
 }
 

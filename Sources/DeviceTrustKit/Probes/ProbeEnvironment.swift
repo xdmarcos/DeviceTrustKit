@@ -83,8 +83,26 @@ enum MachOInspector {
     /// App Store binaries ship encrypted (1). A 0 in a production build means the
     /// binary was decrypted and dumped, a classic first step of repackaging.
     /// Debug / development builds are always 0, so the server must weigh this with build context.
+    ///
+    /// The main executable is found by its Mach-O file type, not by assuming it is image 0:
+    /// with libraries injected (Xcode's debug helpers, or an attacker's tweak) image 0 is not
+    /// guaranteed to be the app, and the probe went silently blind (found on device, 2026-12-04).
     @Sendable static func mainBinaryCryptID() -> UInt32? {
-        guard let header = _dyld_get_image_header(0) else { return nil }
+        let fileTypes = (0..<_dyld_image_count()).map { index in
+            _dyld_get_image_header(index)?.pointee.filetype ?? 0
+        }
+        guard let index = mainExecutableIndex(fileTypes: fileTypes),
+              let header = _dyld_get_image_header(UInt32(index)) else { return nil }
+        return cryptID(of: header)
+    }
+
+    /// Index of the first loaded image whose Mach-O file type is `MH_EXECUTE`.
+    static func mainExecutableIndex(fileTypes: [UInt32]) -> Int? {
+        fileTypes.firstIndex(of: UInt32(MH_EXECUTE))
+    }
+
+    /// `cryptid` from the image's LC_ENCRYPTION_INFO_64 load command, or nil if it has none.
+    static func cryptID(of header: UnsafePointer<mach_header>) -> UInt32? {
         guard header.pointee.magic == MH_MAGIC_64 else { return nil }
         var cursor = UnsafeRawPointer(header).advanced(by: MemoryLayout<mach_header_64>.size)
         for _ in 0..<header.pointee.ncmds {

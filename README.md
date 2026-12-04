@@ -20,6 +20,9 @@ let signals = await DeviceTrust.collectSignals()         // send to your server
 let attestation = try await DeviceTrust.attest(challenge: serverChallenge)
 ```
 
+DeviceTrustKit is a **dynamic** framework: in the host app, set it to **Embed & Sign**
+(Frameworks, Libraries, and Embedded Content), or the app crashes at launch on a real device.
+
 Host apps that use App Attest need the `com.apple.developer.devicecheck.appattest-environment`
 entitlement on **their own** target.
 
@@ -32,4 +35,4 @@ entitlement on **their own** target.
 | Tests from the terminal | `xcodebuild test -scheme DeviceTrustKit -destination 'platform=iOS Simulator,name=iPhone 18 Pro'` |
 | Build the XCFramework | `./scripts/build-xcframework.sh` (output in `build/xcframework/`) |
 
-Requirements: built and tested with Xcode 27.2 (Swift 6 language mode); iOS 16+ for the SDK, iOS 17+ for the demo app.
+Requirements: built and tested with Xcode 27.2 locally and Xcode 26.6 in CI (Swift 6 language mode); iOS 16+ for the SDK, iOS 17+ for the demo app.

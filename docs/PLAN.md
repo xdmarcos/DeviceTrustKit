@@ -10,12 +10,14 @@ XCFramework script, CI); everything below marked `[x]` is built and verified.
 - [x] **1.2 Probes.** Jailbreak (rootless + classic paths, sandbox write, `DYLD_INSERT_LIBRARIES`),
       hooking (dyld images, frida-server port), debugger (`P_TRACED`), simulator, repackaging
       (`embedded.mobileprovision`, `cryptid`).
-- [x] **1.3 Tests.** `ProbeEnvironment` injection; 9 Swift Testing tests, all passing on the
+- [x] **1.3 Tests.** `ProbeEnvironment` injection; 15 Swift Testing test cases (incl. Mach-O parsing), all passing on the
       iOS Simulator.
 - [x] **1.4 Demo app.** `DemoApp/DemoApp.xcodeproj`: shows signals as JSON, copy button, App
       Attest button, touch counter. Runs on the simulator.
-- [ ] **1.5 Debugger check.** Run the demo from Xcode (LLDB attached) and confirm
+- [x] **1.5 Debugger check.** Run the demo from Xcode (LLDB attached) and confirm
       `debuggerAttached: true`; launch it from the home screen and confirm `false`.
+      Verified 2026-12-04 on an iPhone 11 Pro Max, iOS 26.7.3 (`docs/signal-dumps/device-*.json`).
+      Surfaced two findings (see SPIKE.md): an Xcode-run false positive and a cryptid probe bug.
 - [ ] **1.6 Frida Gadget test (own app only, no jailbreak needed).**
       1. Download `frida-gadget-<version>-ios-universal.dylib.gz` from the Frida GitHub releases,
          `gunzip` it and save it as `DemoApp/Frida/FridaGadget.dylib` (gitignored).
@@ -40,7 +42,8 @@ XCFramework script, CI); everything below marked `[x]` is built and verified.
 - [x] **2.4 XCFramework.** `scripts/build-xcframework.sh`: device + simulator slices, library
       evolution, `Modules/` fix, size report. Verified by type-checking an external consumer.
 - [x] **2.5 CI.** `.github/workflows/ci.yml`: tests on the iOS Simulator, builds the XCFramework
-      and prints binary size. (Untested until pushed to GitHub.)
+      and prints binary size. First GitHub run passed on 2026-12-04 (`macos-latest` runner:
+      Xcode 26.6, iPhone 17 Pro simulator), so the package builds and tests on Xcode 26 as well as 27.2.
 - [ ] **2.6 Screen capture.** Start a screen recording on device and confirm `screenCaptured: true`.
 
 ## AI-assisted investigation (run alongside both weekends)
@@ -53,7 +56,7 @@ XCFramework script, CI); everything below marked `[x]` is built and verified.
 
 ## Publish
 
-- [ ] Create a public GitHub repo, push, check the CI run passes.
+- [x] Create a public GitHub repo (github.com/xdmarcos/DeviceTrustKit), push, check the CI run passes (2026-12-04).
 - [ ] Add 2-3 lines and the repo link to the "Findings" section in `docs/SPIKE.md`, and use the
       repo as evidence in applications and interviews (mobile SDK / device-integrity roles).
 
