@@ -1,0 +1,9 @@
+.DS_Store
+.build/
+build/
+DerivedData/
+*.xcframework
+xcuserdata/
+.swiftpm/
+# Frida Gadget is downloaded locally for debug testing, never committed
+DemoApp/Frida/

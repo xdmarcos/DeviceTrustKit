@@ -1,0 +1,63 @@
+# DeviceTrustKit: plan
+
+Two weekends. Status as of 2026-11-29: scaffold done (package, probes, tests, demo app,
+XCFramework script, CI); everything below marked `[x]` is built and verified.
+
+## Weekend 1: integrity probes and SDK packaging
+
+- [x] **1.1 Package skeleton.** SwiftPM package (`.dynamic` library product, iOS 16+, Swift 6
+      language mode), `DeviceSignals` schema v1, public `DeviceTrust` API.
+- [x] **1.2 Probes.** Jailbreak (rootless + classic paths, sandbox write, `DYLD_INSERT_LIBRARIES`),
+      hooking (dyld images, frida-server port), debugger (`P_TRACED`), simulator, repackaging
+      (`embedded.mobileprovision`, `cryptid`).
+- [x] **1.3 Tests.** `ProbeEnvironment` injection; 9 Swift Testing tests, all passing on the
+      iOS Simulator.
+- [x] **1.4 Demo app.** `DemoApp/DemoApp.xcodeproj`: shows signals as JSON, copy button, App
+      Attest button, touch counter. Runs on the simulator.
+- [ ] **1.5 Debugger check.** Run the demo from Xcode (LLDB attached) and confirm
+      `debuggerAttached: true`; launch it from the home screen and confirm `false`.
+- [ ] **1.6 Frida Gadget test (own app only, no jailbreak needed).**
+      1. Download `frida-gadget-<version>-ios-universal.dylib.gz` from the Frida GitHub releases,
+         `gunzip` it and save it as `DemoApp/Frida/FridaGadget.dylib` (gitignored).
+      2. In Xcode, add it to the DemoApp target under *Frameworks, Libraries, and Embedded
+         Content* as **Embed & Sign**. Use it in a Debug build only, never Release.
+      3. Run on a real device. The gadget's default config waits for a client: run
+         `frida -U Gadget` on the Mac to let the app continue.
+      4. Collect signals. Expect `image:FridaGadget.dylib` and `port:27042` in `hookIndicators`.
+      5. Try a bypass: hook `HookProbe.indicators` from the Frida REPL to return an empty array.
+         Write down how easy it was; that is the argument for server-side scoring and App Attest.
+
+## Weekend 2: identity, attestation, behavior, distribution
+
+- [ ] **2.1 Reinstall detection on device.** Install, collect (note `installID`), delete the app,
+      reinstall, collect again. Expect the same `installID` and `reinstallDetected: true`.
+- [ ] **2.2 App Attest on device.** Set your development team on the DemoApp target (the
+      entitlement is already in `DemoApp.entitlements`), run on a real device, tap *Run App Attest*.
+      Optional: a ~100-line Go verifier for the attestation object (covers the posting's Go
+      nice-to-have).
+- [ ] **2.3 Behavior capture.** Tap around the demo, refresh the snapshot, check touch samples.
+      Measure battery/CPU cost with Instruments (Energy Log, Time Profiler) and record the numbers.
+- [x] **2.4 XCFramework.** `scripts/build-xcframework.sh`: device + simulator slices, library
+      evolution, `Modules/` fix, size report. Verified by type-checking an external consumer.
+- [x] **2.5 CI.** `.github/workflows/ci.yml`: tests on the iOS Simulator, builds the XCFramework
+      and prints binary size. (Untested until pushed to GitHub.)
+- [ ] **2.6 Screen capture.** Start a screen recording on device and confirm `screenCaptured: true`.
+
+## AI-assisted investigation (run alongside both weekends)
+
+- [ ] Dump `DeviceSignals` JSON (Copy JSON button) from: the simulator, a real device from Xcode,
+      a real device from the home screen, the Frida Gadget build, and two iOS versions if available.
+- [ ] Save the dumps in `docs/signal-dumps/` and ask Claude Code to compare them and explain
+      every difference. Record in `docs/SPIKE.md` (Findings) what it caught, including anything
+      I would have missed.
+
+## Publish
+
+- [ ] Create a public GitHub repo, push, check the CI run passes.
+- [ ] Add 2-3 lines and the repo link to the "Findings" section in `docs/SPIKE.md`, and use the
+      repo as evidence in applications and interviews (mobile SDK / device-integrity roles).
+
+## Out of scope for the spike
+
+Android SDK, Play Integrity, the Web SDK / WebView session linking, string obfuscation,
+server-side scoring. Mention them in interviews as the next steps, not as done work.
