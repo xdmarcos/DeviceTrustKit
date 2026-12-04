@@ -36,6 +36,10 @@ XCFramework script, CI); everything below marked `[x]` is built and verified.
       2026-12-04: `installID` survived, IDFV changed, but the flag read `false`: SDK bug (see
       SPIKE.md), fixed with a per-launch cache. Verified after the fix: same `installID`, new IDFV,
       `reinstallDetected: true` on repeated collects (iPhone 11 Pro Max, iOS 26.7.3).
+      Plain relaunch (no delete) reports `false` with the same `installID`: verified 2026-12-04
+      (iPhone 16 Pro Max, iOS 27.2.1; `docs/signal-dumps/iphone16-ios27-homescreen.json`).
+      Delete and reinstall re-verified on iOS 27.2.1 (iPhone 16 Pro Max): same `installID`,
+      `reinstallDetected: true` (`docs/signal-dumps/iphone16-ios27-after-reinstall.json`).
 - [ ] **2.2 App Attest on device.** Set your development team on the DemoApp target (the
       entitlement is already in `DemoApp.entitlements`), run on a real device, tap *Run App Attest*.
       Optional: a ~100-line Go verifier for the attestation object (covers the posting's Go
@@ -54,6 +58,9 @@ XCFramework script, CI); everything below marked `[x]` is built and verified.
 
 - [ ] Dump `DeviceSignals` JSON (Copy JSON button) from: the simulator, a real device from Xcode,
       a real device from the home screen, the Frida Gadget build, and two iOS versions if available.
+      2026-12-04: second device and iOS version done: iPhone 16 Pro Max, iOS 27.2.1, from Xcode
+      and from the home screen (`iphone16-ios27-xcode.json`, `iphone16-ios27-homescreen.json`).
+      Identical to iOS 26.7.3 except model and OS version. Still missing: simulator, Frida build.
 - [ ] Save the dumps in `docs/signal-dumps/` and ask Claude Code to compare them and explain
       every difference. Record in `docs/SPIKE.md` (Findings) what it caught, including anything
       I would have missed.

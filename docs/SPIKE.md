@@ -100,6 +100,16 @@ SSL pinning, jailbreak checks and pentest remediation. What I had *not* done:
   answer (an early nil IDFV, before first unlock, is not cached). New tests cover repeated calls,
   the next launch, and the nil case. Verified on device: after another delete and reinstall
   (IDFV `E1F146AF…`), repeated collects all report `true` (`docs/signal-dumps/device-after-reinstall-fixed.json`).
+- **Second device and iOS version (iPhone 16 Pro Max, iOS 27.2.1):** the Xcode and home-screen
+  dumps match the iOS 26.7.3 ones on every signal; only `hardwareModel` and `osVersion` differ
+  (`docs/signal-dumps/iphone16-ios27-*.json`). So on iOS 27: the `P_TRACED` debugger check still
+  works, Xcode 27.2 still injects through `DYLD_INSERT_LIBRARIES` (gone from the home screen), and
+  the `MH_EXECUTE` cryptid lookup still parses the main binary. The `installID` differs from the
+  other device, as expected for a non-synced Keychain item. A plain relaunch keeps the `installID`
+  and reports `reinstallDetected: false`. Delete and reinstall on iOS 27.2.1: the Keychain
+  `installID` survived (`C98D20B5…`) and `reinstallDetected: true`
+  (`docs/signal-dumps/iphone16-ios27-after-reinstall.json`), so the identity design still holds on
+  iOS 27. Apple does not document Keychain survival after deletion, so this stays a per-release check.
 - **Binary size (v0.1.0):** 148 KB for the device slice (arm64), 276 KB for the simulator
   slice (arm64 + x86_64), with library evolution on.
 

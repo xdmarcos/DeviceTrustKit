@@ -1,0 +1,22 @@
+{
+  "collectedAt" : "2026-12-04T14:10:27Z",
+  "debuggerAttached" : true,
+  "hardwareModel" : "iPhone17,2",
+  "hookIndicators" : [
+
+  ],
+  "installID" : "C98D20B5-8342-4C1E-B9DF-EFCC16A51264",
+  "isSimulator" : false,
+  "jailbreakIndicators" : [
+    "dyld-insert-libraries"
+  ],
+  "osVersion" : "27.2.1",
+  "reinstallDetected" : false,
+  "repackagingIndicators" : [
+    "embedded-provisioning-profile",
+    "unencrypted-main-binary"
+  ],
+  "schemaVersion" : 1,
+  "screenCaptured" : false,
+  "sdkVersion" : "0.1.0"
+}
