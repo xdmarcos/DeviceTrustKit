@@ -11,6 +11,8 @@ struct DemoApp: App {
 struct ContentView: View {
     @State private var signalsJSON = "Tap “Collect signals”."
     @State private var attestStatus = ""
+    /// Status line plus the raw values a server verifier needs, as JSON for the pasteboard.
+    @State private var attestExport = ""
     @State private var touchCount = 0
 
     var body: some View {
@@ -38,9 +40,18 @@ struct ContentView: View {
 
                     Divider()
 
-                    Button("Run App Attest") { Task { await attest() } }
-                        .buttonStyle(.bordered)
-                    if !attestStatus.isEmpty { Text(attestStatus).font(.footnote) }
+                    HStack {
+                        Button("Run App Attest") { Task { await attest() } }
+                            .buttonStyle(.bordered)
+                        Button("Copy attestation") { UIPasteboard.general.string = attestExport }
+                            .buttonStyle(.bordered)
+                            .disabled(attestExport.isEmpty)
+                    }
+                    if !attestStatus.isEmpty {
+                        Text(attestStatus)
+                            .font(.footnote)
+                            .textSelection(.enabled)
+                    }
 
                     Divider()
 
@@ -74,10 +85,20 @@ struct ContentView: View {
         do {
             let result = try await DeviceTrust.attest(challenge: challenge)
             attestStatus = "Attested key \(result.keyID.prefix(12))… (\(result.attestationObject.count) bytes). Send it to the server for verification."
+            let export: [String: String] = [
+                "status": attestStatus,
+                "keyID": result.keyID,
+                "challengeBase64": challenge.base64EncodedString(),
+                "attestationObjectBase64": result.attestationObject.base64EncodedString(),
+            ]
+            let data = try JSONSerialization.data(withJSONObject: export, options: [.prettyPrinted, .sortedKeys])
+            attestExport = String(decoding: data, as: UTF8.self)
         } catch DeviceTrustError.appAttestUnsupported {
             attestStatus = "App Attest is not supported here (always the case on the simulator)."
+            attestExport = attestStatus
         } catch {
             attestStatus = "App Attest failed: \(error.localizedDescription)"
+            attestExport = attestStatus
         }
     }
 }

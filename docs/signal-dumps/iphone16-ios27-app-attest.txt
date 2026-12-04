@@ -1,0 +1,4 @@
+2026-12-04, iPhone 16 Pro Max (iPhone17,2), iOS 27.2.1, DemoApp run from Xcode,
+App Attest entitlement: development. Status line shown after tapping "Run App Attest":
+
+Attested key etlaytzy80t8... (5933 bytes). Send it to the server for verification.

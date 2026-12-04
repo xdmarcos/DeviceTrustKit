@@ -110,6 +110,28 @@ SSL pinning, jailbreak checks and pentest remediation. What I had *not* done:
   `installID` survived (`C98D20B5…`) and `reinstallDetected: true`
   (`docs/signal-dumps/iphone16-ios27-after-reinstall.json`), so the identity design still holds on
   iOS 27. Apple does not document Keychain survival after deletion, so this stays a per-release check.
+- **App Attest works on device (iPhone 16 Pro Max, iOS 27.2.1):** `generateKey` + `attestKey`
+  returned a 5933-byte attestation object on the first try, so the host-app entitlement
+  (development), team signing and provisioning line up. The object is CBOR: a certificate chain
+  (`x5c`) up to Apple's App Attest root, plus `authData` with the RP ID hash (team ID + bundle ID),
+  the counter and the public key. Only a server that checks the chain, the nonce
+  (`SHA256(authData || SHA256(challenge))`), the app ID and the `appattestdevelop` vs `appattest`
+  environment turns it into evidence. The demo makes a new key on every tap; a real integration
+  attests once per install, stores the key ID, and then sends cheap assertions per request.
+  Decoded by hand (`docs/signal-dumps/iphone16-ios27-app-attest.json`, 5930 bytes, from the demo's
+  *Copy attestation* button): `fmt` `apple-appattest`, two `x5c` certificates plus a 3997-byte
+  receipt (for Apple's fraud-metric API), AAGUID `appattestdevelop`, counter 0, credential ID ==
+  key ID == SHA-256 of the public key, the nonce is present in the leaf certificate, and the
+  RP ID hash matches team ID + bundle ID. Surprise: `authData` has the ED flag set and ends with an
+  extensions map (`apple_bundle_version_01`, `apple_validation_category_01`), which the
+  validation steps in Apple's docs do not mention (to re-check against the current docs). A verifier that assumes `authData` ends after
+  the COSE key, or rejects the ED flag, would fail on it.
+  Compared with iPhone 11 Pro Max, iOS 26.7.3 (`docs/signal-dumps/iphone11-ios26-app-attest.json`,
+  5770 bytes): the same checks pass, but `authData` is the classic 164 bytes with ED clear and no
+  extensions. So the extensions appear on iOS 27.2.1 / A18 and not on iOS 26.7.3 / A13; one sample
+  each, so OS vs. hardware is not separated yet. The leaf certificate (Apple-signed) also carries
+  the OS version (`26.7.3`, `27.2.1`) and platform (`iphoneos`): a server can compare it with the
+  SDK's self-reported `osVersion`, which a hooked app could fake.
 - **Binary size (v0.1.0):** 148 KB for the device slice (arm64), 276 KB for the simulator
   slice (arm64 + x86_64), with library evolution on.
 

@@ -40,10 +40,14 @@ XCFramework script, CI); everything below marked `[x]` is built and verified.
       (iPhone 16 Pro Max, iOS 27.2.1; `docs/signal-dumps/iphone16-ios27-homescreen.json`).
       Delete and reinstall re-verified on iOS 27.2.1 (iPhone 16 Pro Max): same `installID`,
       `reinstallDetected: true` (`docs/signal-dumps/iphone16-ios27-after-reinstall.json`).
-- [ ] **2.2 App Attest on device.** Set your development team on the DemoApp target (the
+- [x] **2.2 App Attest on device.** Set your development team on the DemoApp target (the
       entitlement is already in `DemoApp.entitlements`), run on a real device, tap *Run App Attest*.
-      Optional: a ~100-line Go verifier for the attestation object (covers the posting's Go
-      nice-to-have).
+      Verified 2026-12-04 (iPhone 16 Pro Max, iOS 27.2.1): key generated and attested, 5933-byte
+      attestation object (`docs/signal-dumps/iphone16-ios27-app-attest.txt`). Also verified on iPhone
+      11 Pro Max, iOS 26.7.3 (5770 bytes, `docs/signal-dumps/iphone11-ios26-app-attest.json`).
+      Full export for the verifier: `docs/signal-dumps/iphone16-ios27-app-attest.json`.
+- [ ] Optional: a ~100-line Go verifier for the attestation object (covers the posting's Go
+      nice-to-have). Until a server verifies it, the object proves nothing.
 - [ ] **2.3 Behavior capture.** Tap around the demo, refresh the snapshot, check touch samples.
       Measure battery/CPU cost with Instruments (Energy Log, Time Profiler) and record the numbers.
 - [x] **2.4 XCFramework.** `scripts/build-xcframework.sh`: device + simulator slices, library
