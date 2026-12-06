@@ -1,0 +1,21 @@
+// Frida.xcconfig: base configuration of the DemoApp target in the Debug-Frida configuration
+// only (plan 1.6). It turns the demo into the app an attacker would build by repackaging:
+// the Frida Gadget is linked, so dyld loads it at launch, before any of our code runs.
+//
+// The gadget itself is not committed: download it to DemoApp/Frida/FridaGadget.dylib
+// (see docs/PLAN.md, 1.6). Without it only Debug-Frida fails to link; Debug and Release
+// do not use this file.
+
+// Read by the "Embed Frida Gadget" Run Script phase: copy and sign only when YES.
+FRIDA_GADGET = YES
+FRIDA_GADGET_PATH = $(PROJECT_DIR)/Frida/FridaGadget.dylib
+
+// Linking by path adds an LC_LOAD_DYLIB load command with the gadget's install name,
+// @executable_path/Frameworks/FridaGadget.dylib, which is where the script phase puts it.
+OTHER_LDFLAGS = $(inherited) $(FRIDA_GADGET_PATH)
+
+// codesign writes FridaGadget.dylib.cstemp next to the file and renames it over the
+// original; the user script sandbox only allows the declared output, so signing fails with
+// "Write permissions error". Sandboxing is off for this configuration only: Debug and Release
+// keep it, and the phase's declared inputs and outputs still drive dependency analysis.
+ENABLE_USER_SCRIPT_SANDBOXING = NO
