@@ -260,6 +260,47 @@ SSL pinning, jailbreak checks and pentest remediation. What I had *not* done:
     `xctrace symbolicate` resolved only part of the SDK frames; `atos` against the dSYM with the
     load address taken from a frame's offset resolved the rest.
     (`docs/signal-dumps/iphone11-ios26-behavior-instruments.md`)
+- **AI-assisted comparison of every signal dump (2026-12-06, Claude Code over
+  `docs/signal-dumps/*.json`, behavior and App Attest dumps excluded):**
+
+  | Context | `isSimulator` | `debuggerAttached` | `jailbreakIndicators` | `hookIndicators` | `repackagingIndicators` | `hardwareModel` |
+  |---|---|---|---|---|---|---|
+  | Simulator, Xcode | true | true | `sshd`, `dyld-insert-libraries` | — | — | `arm64` |
+  | Device, Xcode (both phones) | false | true | `dyld-insert-libraries` | — | profile, unencrypted | `iPhone12,5` / `iPhone17,2` |
+  | Device, home screen | false | false | — | — | profile, unencrypted | model |
+  | Device, Frida spawn (before memory scan) | false | true | — | — | profile, unencrypted | model |
+  | Device, Frida spawn (memory scan) | false | true | — | `hidden-macho`, `unbacked-exec` | profile, unencrypted | model |
+  | Device, Frida spawn + 3-line bypass | false | true | — | — | profile, unencrypted | model |
+
+  Differences already explained by earlier findings: `device-xcode.json` lacks `unencrypted-main-binary`
+  (cryptid bug), `device-after-reinstall.json` has `reinstallDetected: false` (reinstall bug),
+  `device-screen-recording.json` differs only in `screenCaptured`, and the two phones differ only in
+  model and OS. `installID` holds per device across days and reinstalls (`E5851C63…` on the iPhone 11
+  from 12-04 to 12-06, `C98D20B5…` on the iPhone 16); the simulator has its own Keychain.
+
+  What the comparison caught that the single-dump reviews did not:
+  - **A Frida-bypassed report and an old-SDK report are indistinguishable.**
+    `frida-injected.json` (13:07Z, SDK before the memory scan, gadget invisible) and
+    `frida-bypassed.json` (14:13Z, memory scan present but hooked) are identical apart from the
+    timestamp, and both say `sdkVersion: "0.1.0"`, `schemaVersion: 1`. The SDK changed the meaning of
+    `hookIndicators` (memory scan added, then a new compact string format) without changing either
+    version, so the server cannot tell "older SDK that cannot see the gadget" from "newer SDK whose
+    scan was silenced". The version must move whenever a probe's coverage or output format changes
+    (the behavior rework also changed the public API under 0.1.0).
+  - **"Debugger attached, but not Xcode" is visible without the memory scan.** Every Xcode run
+    (both phones, simulator) pairs `debuggerAttached: true` with `dyld-insert-libraries`; every
+    Frida spawn has `debuggerAttached: true` and no `dyld-insert-libraries`, including after the
+    bypass. The pair is a cheap server-side heuristic for "some other debugger". It is weak (an
+    attacker can set the variable or hook that probe too), so it is one input to a score, not a rule.
+  - **The simulator looks cleaner than a development device on repackaging.**
+    `repackagingIndicators` is empty there: no `embedded.mobileprovision` and no encryption load
+    command, so there is nothing to flag. Taken alone it would read like an App Store build; it only
+    makes sense next to `isSimulator: true` and `hardwareModel: "arm64"`. Two independent signals
+    agree here (`isSimulator` comes from `#if targetEnvironment(simulator)`, `hardwareModel` from
+    `sysctl`), so hooking one does not hide the simulator.
+  - **No dump from a distribution build exists.** Every device dump carries the development
+    profile and an unencrypted binary, so the "clean" baseline for `repackagingIndicators` (App
+    Store / TestFlight) has never been observed, only assumed (see the repackaging finding above).
 - **Binary size (v0.1.0):** 148 KB for the device slice (arm64), 276 KB for the simulator
   slice (arm64 + x86_64), with library evolution on.
 
@@ -271,6 +312,9 @@ SSL pinning, jailbreak checks and pentest remediation. What I had *not* done:
   changing the frida-server port) and why App Attest, string obfuscation and inlining matter.
 - Why keychain persistence after uninstall is a platform behavior to re-verify on each
   iOS release, not a guarantee.
+- Comparing every dump side by side with Claude Code caught what single-dump reviews missed: a
+  Frida-bypassed report was byte-for-byte the same as one from the older SDK, because the probe
+  changed under the same `sdkVersion`. Versioning is part of the security model.
 - Behavior capture: I captured a "before" dump on a real device before redesigning. A finger
   held still made 58% of the samples, one scroll pushed every tap out of a 500-sample buffer,
   3D Touch force was always zero, and raw timestamps sent the boot time, which links separate
