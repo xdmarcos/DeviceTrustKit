@@ -139,6 +139,23 @@ SSL pinning, jailbreak checks and pentest remediation. What I had *not* done:
   iOS 27 authData extensions yet still reject trailing bytes; and the leaf's extended key usage is
   Apple-specific, so Go's `x509.Verify` needs `ExtKeyUsageAny`. The CBOR decoder is about 100 lines
   because Go's standard library has none.
+- **Frida on stock iOS 26 needs a debugger, and its injected gadget is invisible to HookProbe
+  (iPhone 11 Pro Max, iOS 26.7.3, Frida 17.31.0):**
+  - Gadget embedded in the app (Debug-Frida build), launched from the home screen: crash 45 ms
+    after launch in the gadget's initializer, `EXC_BREAKPOINT` at `brk #0x539`, code-signing flags
+    without `CS_DEBUGGED`. Launched from Xcode: LLDB stops at the same `brk #0x539`.
+  - Why (frida-gum `gum_darwin_is_debugger_mapping_enforced`, frida-core `fruity-host-session.vala`):
+    on this iOS a process can no longer make its own pages executable; the gadget asks its debugger
+    to map them (`brk #1337` with x1 = x2 = 1337, x3 = 3, x4/x5 = a page plan) and expects x0 = 0x1337.
+    Only Frida's own LLDB client answers that. So the working path is `frida -U -f <bundle id>`,
+    which launches any `get-task-allow` app under Frida's debugger and injects the gadget through it:
+    no repackaging with a gadget is needed.
+  - Result in that process (`docs/signal-dumps/iphone11-ios26-frida-injected.json`, `…-repl.txt`):
+    `hookIndicators` and `jailbreakIndicators` empty; dyld lists 605 images and none is Frida's;
+    no listener on 27042. The only signal that differs from a clean home-screen launch is
+    `debuggerAttached: true`. HookProbe's image-name and port checks only cover the old
+    dyld-loaded gadget; a debugger-injected one needs another detection, and server-side scoring
+    must treat a debugger in a production build as high risk.
 - **Binary size (v0.1.0):** 148 KB for the device slice (arm64), 276 KB for the simulator
   slice (arm64 + x86_64), with library evolution on.
 

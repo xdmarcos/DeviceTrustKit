@@ -1,0 +1,20 @@
+2026-12-06, iPhone 11 Pro Max (iPhone12,5), iOS 26.7.3. Plain DemoApp (Debug build, no embedded
+gadget) installed from Xcode, then launched by Frida 17.31.0 / frida-tools 14.13.2:
+
+  frida -U -f dev.xdmgz.devicetrustkit.demo --aux "gadget=(string)$PWD/DemoApp/Frida/FridaGadget.dylib"
+
+Terminal:
+  Connected to iPhone (id=<UDID redacted>)
+  Spawned `dev.xdmgz.devicetrustkit.demo`. Resuming main thread!
+
+SDK result in that process: iphone11-ios26-frida-injected.json
+(hookIndicators empty, jailbreakIndicators empty, debuggerAttached true).
+
+REPL, evaluated inside the app process:
+  1. Process.enumerateModules().filter(m => /frida|gadget/i.test(m.path)).map(m => m.path)
+     -> []
+  2. dyld image list (_dyld_image_count / _dyld_get_image_name), filtered for frida|gadget
+     -> { total: 605, matches: [] }
+
+The REPL itself running code in the process shows the agent was injected; neither dyld's image
+list (what HookProbe reads) nor Frida's own module list shows it.
