@@ -107,7 +107,8 @@ XCFramework script, CI); everything below marked `[x]` is built and verified.
       Done 2026-12-06: comparison table in SPIKE.md Findings. New catches: a Frida-bypassed report
       equals an old-SDK report (probe changed under the same `sdkVersion`); "debugger without
       `dyld-insert-libraries`" marks a non-Xcode debugger; the simulator has empty repackaging
-      indicators; no distribution-build baseline exists. Follow-up proposed: bump `sdkVersion`.
+      indicators; no distribution-build baseline exists. Follow-up done: `sdkVersion` 0.2.0 with
+      `CHANGELOG.md` and a test that keeps them in step.
 
 ## Publish
 

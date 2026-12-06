@@ -345,5 +345,17 @@ struct SchemaTests {
         let decoded = try decoder.decode(DeviceSignals.self, from: data)
         #expect(decoded.installID == signals.installID)
         #expect(decoded.hookIndicators == signals.hookIndicators)
+        #expect(decoded.sdkVersion == DeviceTrust.sdkVersion)
+    }
+
+    /// Regression (dump comparison, 2026-12-06): the memory scan and a new indicator format
+    /// shipped under 0.1.0, so a Frida-bypassed report matched one from the older SDK.
+    @Test func sdkVersionMatchesTheNewestChangelogEntry() throws {
+        let changelog = URL(filePath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            .appending(path: "CHANGELOG.md")
+        let text = try String(contentsOf: changelog, encoding: .utf8)
+        let newest = try #require(text.split(separator: "\n").first { $0.hasPrefix("## ") })
+        #expect(newest.hasPrefix("## \(DeviceTrust.sdkVersion) "))
     }
 }

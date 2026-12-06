@@ -42,6 +42,8 @@ and say so.
 ## Project facts
 
 - SwiftPM package, `.dynamic` library product, iOS 16+, Swift 6 language mode.
+- `sdkVersion` 0.2.0 (`CHANGELOG.md`). Bump it whenever a probe's coverage or output format
+  changes, not only the API; a test checks the newest CHANGELOG entry matches it.
   Tested with Xcode 27.2 locally and Xcode 26.6 in CI (`.github/workflows/ci.yml`, `macos-latest`).
 - **Project format:** Xcode 27's `project.xcproj` (not `project.pbxproj`). It was regenerated
   from the Xcode template with the plugin; don't hand-write it. Change settings with the plugin's
@@ -51,7 +53,7 @@ and say so.
   local package reference `../../DeviceTrustKit`, DeviceTrustKit **Embed & Sign** (without it the
   app crashes at launch on device; the simulator hides this).
 - Tests: Swift Testing in `Tests/DeviceTrustKitTests/ProbeTests.swift` and `BehaviorTests.swift`,
-  39 test cases, all passing.
+  40 test cases, all passing.
   Every system call goes through `ProbeEnvironment` so probes are pure and fakeable.
 - Code map:
   - `Sources/DeviceTrustKit/DeviceTrust.swift`: the whole public API, plus an internal

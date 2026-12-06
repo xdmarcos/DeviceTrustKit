@@ -4,7 +4,9 @@ import UIKit
 /// The whole public surface of the SDK. Keep it this small: every public symbol is a
 /// backward-compatibility promise to the apps that integrate it.
 public enum DeviceTrust {
-    public static let sdkVersion = "0.1.0"
+    /// Sent with every report. Bump it when a probe's coverage or output changes, not only the
+    /// API: otherwise a silenced probe looks like an older SDK that never had it (CHANGELOG.md).
+    public static let sdkVersion = "0.2.0"
 
     /// One identity resolution per process, shared by every `collectSignals()` call.
     static let launchIdentity = LaunchIdentity(identity: DeviceIdentity(store: KeychainStore(service: "dev.devicetrustkit")))
