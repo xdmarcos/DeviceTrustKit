@@ -1,0 +1,133 @@
+{
+  "droppedGestures" : 0,
+  "gestures" : [
+    {
+      "cancelled" : false,
+      "duration" : 0.091,
+      "id" : 0,
+      "maxForce" : 0,
+      "maxRadius" : 36.3,
+      "moveCount" : 0,
+      "netDisplacement" : 0,
+      "pathLength" : 0,
+      "start" : 4.252
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.115,
+      "id" : 1,
+      "maxForce" : 0,
+      "maxRadius" : 24.2,
+      "moveCount" : 0,
+      "netDisplacement" : 0,
+      "pathLength" : 0,
+      "start" : 4.635
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.116,
+      "id" : 2,
+      "maxForce" : 0,
+      "maxRadius" : 24.2,
+      "moveCount" : 0,
+      "netDisplacement" : 0,
+      "pathLength" : 0,
+      "start" : 5.035
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.116,
+      "id" : 3,
+      "maxForce" : 0,
+      "maxRadius" : 36.3,
+      "moveCount" : 0,
+      "netDisplacement" : 0,
+      "pathLength" : 0,
+      "start" : 5.484
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.115,
+      "id" : 4,
+      "maxForce" : 0,
+      "maxRadius" : 24.2,
+      "moveCount" : 0,
+      "netDisplacement" : 0,
+      "pathLength" : 0,
+      "start" : 5.908
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.125,
+      "id" : 5,
+      "maxForce" : 0,
+      "maxRadius" : 24.2,
+      "moveCount" : 0,
+      "netDisplacement" : 0,
+      "pathLength" : 0,
+      "start" : 6.333
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.133,
+      "id" : 6,
+      "maxForce" : 0,
+      "maxRadius" : 24.2,
+      "moveCount" : 0,
+      "netDisplacement" : 0,
+      "pathLength" : 0,
+      "start" : 6.774
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.141,
+      "id" : 7,
+      "maxForce" : 0,
+      "maxRadius" : 24.2,
+      "moveCount" : 0,
+      "netDisplacement" : 0,
+      "pathLength" : 0,
+      "start" : 7.223
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.149,
+      "id" : 8,
+      "maxForce" : 0,
+      "maxRadius" : 24.2,
+      "moveCount" : 0,
+      "netDisplacement" : 0,
+      "pathLength" : 0,
+      "start" : 7.672
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.107,
+      "id" : 9,
+      "maxForce" : 0,
+      "maxRadius" : 24.2,
+      "moveCount" : 0,
+      "netDisplacement" : 0,
+      "pathLength" : 0,
+      "start" : 8.113
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.066,
+      "id" : 10,
+      "maxForce" : 0,
+      "maxRadius" : 36.3,
+      "moveCount" : 3,
+      "netDisplacement" : 4.1,
+      "pathLength" : 5.1,
+      "start" : 9.01
+    }
+  ],
+  "motion" : {
+    "meanX" : -0.0046,
+    "meanY" : -0.0041,
+    "meanZ" : -1.0078,
+    "samples" : 11,
+    "spread" : 0.0009
+  }
+}

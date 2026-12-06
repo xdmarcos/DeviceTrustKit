@@ -1,0 +1,199 @@
+{
+  "droppedGestures" : 0,
+  "gestures" : [
+    {
+      "cancelled" : false,
+      "duration" : 0.073,
+      "id" : 0,
+      "maxForce" : 0,
+      "maxRadius" : 24.2,
+      "moveCount" : 0,
+      "netDisplacement" : 0,
+      "pathLength" : 0,
+      "start" : 1.019
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.065,
+      "id" : 1,
+      "maxForce" : 0,
+      "maxRadius" : 24.2,
+      "moveCount" : 0,
+      "netDisplacement" : 0,
+      "pathLength" : 0,
+      "start" : 1.418
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.073,
+      "id" : 2,
+      "maxForce" : 0,
+      "maxRadius" : 24.2,
+      "moveCount" : 0,
+      "netDisplacement" : 0,
+      "pathLength" : 0,
+      "start" : 1.826
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.083,
+      "id" : 3,
+      "maxForce" : 0,
+      "maxRadius" : 36.3,
+      "moveCount" : 0,
+      "netDisplacement" : 0,
+      "pathLength" : 0,
+      "start" : 2.242
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.082,
+      "id" : 4,
+      "maxForce" : 0,
+      "maxRadius" : 24.2,
+      "moveCount" : 0,
+      "netDisplacement" : 0,
+      "pathLength" : 0,
+      "start" : 2.667
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.082,
+      "id" : 5,
+      "maxForce" : 0,
+      "maxRadius" : 24.2,
+      "moveCount" : 0,
+      "netDisplacement" : 0,
+      "pathLength" : 0,
+      "start" : 3.099
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.083,
+      "id" : 6,
+      "maxForce" : 0,
+      "maxRadius" : 24.2,
+      "moveCount" : 0,
+      "netDisplacement" : 0,
+      "pathLength" : 0,
+      "start" : 3.506
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.099,
+      "id" : 7,
+      "maxForce" : 0,
+      "maxRadius" : 36.3,
+      "moveCount" : 3,
+      "netDisplacement" : 8.5,
+      "pathLength" : 9,
+      "start" : 3.914
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.099,
+      "id" : 8,
+      "maxForce" : 0,
+      "maxRadius" : 24.2,
+      "moveCount" : 3,
+      "netDisplacement" : 3.8,
+      "pathLength" : 10.5,
+      "start" : 4.305
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.083,
+      "id" : 9,
+      "maxForce" : 0,
+      "maxRadius" : 24.2,
+      "moveCount" : 2,
+      "netDisplacement" : 4,
+      "pathLength" : 8.9,
+      "start" : 4.696
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.108,
+      "id" : 11,
+      "maxForce" : 0,
+      "maxRadius" : 36.3,
+      "moveCount" : 0,
+      "netDisplacement" : 0,
+      "pathLength" : 0,
+      "start" : 6.177
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.1,
+      "id" : 12,
+      "maxForce" : 0,
+      "maxRadius" : 36.3,
+      "moveCount" : 0,
+      "netDisplacement" : 0,
+      "pathLength" : 0,
+      "start" : 6.626
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.099,
+      "id" : 13,
+      "maxForce" : 0,
+      "maxRadius" : 36.3,
+      "moveCount" : 0,
+      "netDisplacement" : 0,
+      "pathLength" : 0,
+      "start" : 7.084
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.108,
+      "id" : 14,
+      "maxForce" : 0,
+      "maxRadius" : 24.2,
+      "moveCount" : 3,
+      "netDisplacement" : 11.8,
+      "pathLength" : 12.9,
+      "start" : 7.566
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.125,
+      "id" : 15,
+      "maxForce" : 0,
+      "maxRadius" : 36.3,
+      "moveCount" : 0,
+      "netDisplacement" : 0,
+      "pathLength" : 0,
+      "start" : 7.999
+    },
+    {
+      "cancelled" : false,
+      "duration" : 2.629,
+      "id" : 10,
+      "maxForce" : 0,
+      "maxRadius" : 36.3,
+      "moveCount" : 22,
+      "netDisplacement" : 11.9,
+      "pathLength" : 18.2,
+      "start" : 5.503
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.075,
+      "id" : 16,
+      "maxForce" : 0,
+      "maxRadius" : 24.2,
+      "moveCount" : 0,
+      "netDisplacement" : 0,
+      "pathLength" : 0,
+      "start" : 9.08
+    }
+  ],
+  "motion" : {
+    "meanX" : 0.0035,
+    "meanY" : -0.8043,
+    "meanZ" : -0.5621,
+    "samples" : 17,
+    "spread" : 0.1322
+  }
+}

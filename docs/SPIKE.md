@@ -209,8 +209,8 @@ SSL pinning, jailbreak checks and pentest remediation. What I had *not* done:
     took 98% of the buffer, at one sample per 16.6 ms (60 Hz). `majorRadius` switched between
     24.2 and 36.3 mid-scroll. 65 KB pretty-printed, 42 KB minified. (A first scroll run, not
     kept, gave the same picture: 497 `moved` over 9.6 s, taps and `began` evicted.)
-  - `force` is `0` in every sample (no 3D Touch on current iPhones). `majorRadius` takes only
-    3 values (24.2, 36.3, and 0 on every `ended`). Touch timestamps fall on an 8.3 ms grid.
+  - `force` is `0` in every sample (no 3D Touch on current iPhones). `majorRadius` moves in
+    ~12.1 pt steps (12.1, 24.2, 36.3 seen) and is 0 on every `ended`. Touch timestamps fall on an 8.3 ms grid.
   - Timestamps are seconds since boot (`183648` s ≈ 51 h). Two separate launches (force-quit in
     between) can be linked by that clock alone: an accidental fingerprint, sent in full.
   - `motion` is one accelerometer reading: it gives the phone's pose (37-66° from flat across
@@ -220,6 +220,25 @@ SSL pinning, jailbreak checks and pentest remediation. What I had *not* done:
   - Consequence: aggregate per gesture (ID, relative start, duration, move count, path length
     and net displacement without coordinates), drop `stationary` repeats, use relative time,
     and sample motion at touch-down into running statistics.
+- **Behavior capture "after" dumps: one record per gesture (plan 2.3, 2026-12-06, iPhone 11
+  Pro Max, iOS 26.7.3, home-screen launch, commit `7de00b4`):**
+  - Taps and two fingers (`docs/signal-dumps/iphone11-ios26-behavior-after-taps.json`): 17
+    gestures, ids 0-16, none dropped. The held finger is one gesture (`id` 10, 2.63 s, 22 moves,
+    18.2 pt path, 11.9 pt net) that finishes after the five second-finger taps, which the raw
+    stream could not attribute. Tap rhythm reads straight off `start` (391-432 ms apart). Some
+    taps slide 9-13 pt. 4.1 KB pretty, 2.5 KB minified (before: 14.7 KB for the same flow).
+  - Scroll flood (`…-behavior-after-scroll.json`): 12 gestures; the 10 taps survive the scroll
+    (one gesture: 7.65 s, 442 moves, 585 pt path but 83 pt net, i.e. back and forth). 2.9 KB
+    pretty, 1.8 KB minified, against 65 KB / 42 KB before: ~23x smaller and nothing lost.
+  - Motion (`…-behavior-after-desk.json`, phone flat on a desk, 10 taps): `spread` 0.0009 g with
+    the mean gravity at 0.4° from flat, against 0.032 g and 0.132 g held in a hand (tilt 49° and
+    55°). Hand vs desk differs 35-145x, so pose spread at touch-down separates "held" from
+    "resting" (desk, device-farm rack, emulator feeding constant values). It varies a lot between
+    hand-held runs (how the phone is held, two-finger use), so it is a signal for the server to
+    weigh, not a threshold for the client.
+  - Two predictions were off and are recorded as such: the held finger made 22 moves, not ~50
+    (finger steadiness varies), and the scroll path was 585 pt, not thousands (a gentle scroll).
+  - Still open for 2.3: the Instruments cost measurement.
 - **Binary size (v0.1.0):** 148 KB for the device slice (arm64), 276 KB for the simulator
   slice (arm64 + x86_64), with library evolution on.
 
@@ -234,6 +253,9 @@ SSL pinning, jailbreak checks and pentest remediation. What I had *not* done:
 - Behavior capture: I captured a "before" dump on a real device before redesigning. A finger
   held still made 58% of the samples, one scroll pushed every tap out of a 500-sample buffer,
   3D Touch force was always zero, and raw timestamps sent the boot time, which links separate
-  app launches. So: features per gesture, not raw events, and relative time.
+  app launches. So: features per gesture, not raw events, and relative time. After the
+  rework, the same flows on the device kept every tap, shrank the scroll payload ~23x, and
+  gravity spread at touch-down separated a phone on a desk (0.0009 g) from one in a hand
+  (0.03-0.13 g).
 - How I'd evolve the API without breaking integrators: additive schema, library evolution,
   semantic versioning.

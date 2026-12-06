@@ -73,8 +73,12 @@ XCFramework script, CI); everything below marked `[x]` is built and verified.
       Rework done 2026-12-06: one `GestureSample` per finger (relative start, duration, move
       count, path length, net displacement, max radius/force, cancelled), `stationary` repeats
       dropped, 200 gestures + `droppedGestures`, pose statistics at touch-down, `drain()`;
-      11 new tests (38 total, all passing). Not yet verified on device.
-      Next: "after" dumps (same two flows), then Instruments.
+      11 new tests (38 total, all passing).
+      Verified on device 2026-12-06 (iPhone 11 Pro Max, iOS 26.7.3):
+      `docs/signal-dumps/iphone11-ios26-behavior-after-{taps,scroll,desk}.json`. Every tap kept
+      through a scroll, held finger = one gesture, scroll payload ~23x smaller (2.9 KB vs 65 KB),
+      pose spread 0.0009 g on a desk vs 0.03-0.13 g in a hand.
+      Next: Instruments (Time Profiler + power, capture on vs off).
 - [x] **2.4 XCFramework.** `scripts/build-xcframework.sh`: device + simulator slices, library
       evolution, `Modules/` fix, size report. Verified by type-checking an external consumer.
 - [x] **2.5 CI.** `.github/workflows/ci.yml`: tests on the iOS Simulator, builds the XCFramework
