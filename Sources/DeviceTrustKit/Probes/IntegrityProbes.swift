@@ -1,4 +1,5 @@
 import Foundation
+import MachO
 
 enum JailbreakProbe {
     /// Rootless jailbreaks (Dopamine, palera1n rootless) live under /var/jb and never touch
@@ -34,25 +35,45 @@ enum HookProbe {
             .filter { image in imageMarkers.contains { image.lowercased().contains($0) } }
             .map { "image:\(($0 as NSString).lastPathComponent)" }
         if env.isLocalPortOpen(fridaDefaultPort) { hits.append("port:\(fridaDefaultPort)") }
-        hits += unknownCodeIndicators(regions: env.executableRegions(), known: env.knownCodeRanges())
+        hits += unknownCodeIndicators(
+            regions: env.executableRegions(), known: env.knownCodeRanges(), knownUUIDs: env.knownImageUUIDs())
         return hits
     }
 
     /// Executable memory that no known image accounts for. Name checks miss a gadget that a
     /// debugger mapped in without dyld (Frida on stock iOS 26), but its code still has to be
     /// executable somewhere.
-    /// - `hidden-macho:<start>+<KB>K`: the region starts with a Mach-O header that dyld does not
-    ///   list, i.e. a whole injected library. High confidence.
-    /// - `unbacked-exec:<start>+<KB>K`: other executable memory outside known code. Lower
+    /// - `hidden-macho:<type>[:<install name>]@<start>+<KB>K`: the region starts with a Mach-O
+    ///   header (type `dylib`, `execute`, `bundle`, `dylinker` or `type<N>`) that dyld does not
+    ///   list, i.e. a whole injected image. High confidence; Frida's gadget is a `dylib`. The
+    ///   install name (last path component of LC_ID_DYLIB) is attacker-controlled: a hint, not proof.
+    /// - `unbacked-exec:@<start>+<KB>K`: other executable memory outside known code. Lower
     ///   confidence: the system can remap legitimate code pages (e.g. trampolines).
     /// A region that overlaps known code counts as known, to stay on the side of no false alarms.
-    static func unknownCodeIndicators(regions: [MemoryRegion], known: [Range<UInt64>]) -> [String] {
+    /// So does a Mach-O region whose LC_UUID belongs to a loaded image: a remapped alias, such as
+    /// libobjc's block trampolines (a copy of libobjc-trampolines.dylib's first pages).
+    static func unknownCodeIndicators(
+        regions: [MemoryRegion], known: [Range<UInt64>], knownUUIDs: Set<UUID> = []
+    ) -> [String] {
         regions
             .filter { region in !known.contains { $0.overlaps(region.range) } }
+            .filter { region in region.uuid.map { !knownUUIDs.contains($0) } ?? true }
             .map { region in
-                let kind = region.startsWithMachO ? "hidden-macho" : "unbacked-exec"
-                return "\(kind):0x\(String(region.start, radix: 16))+\(region.size / 1024)K"
+                let location = "@0x\(String(region.start, radix: 16))+\(region.size / 1024)K"
+                guard let fileType = region.machOFileType else { return "unbacked-exec:\(location)" }
+                let name = region.installName.map { ":\($0)" } ?? ""
+                return "hidden-macho:\(machOFileTypeName(fileType))\(name)\(location)"
             }
+    }
+
+    static func machOFileTypeName(_ fileType: UInt32) -> String {
+        switch Int32(bitPattern: fileType) {
+        case MH_EXECUTE: "execute"
+        case MH_DYLIB: "dylib"
+        case MH_BUNDLE: "bundle"
+        case MH_DYLINKER: "dylinker"
+        default: "type\(fileType)"
+        }
     }
 }
 

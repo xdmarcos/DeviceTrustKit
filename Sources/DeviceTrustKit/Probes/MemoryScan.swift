@@ -5,8 +5,15 @@ import MachO
 struct MemoryRegion: Sendable, Equatable {
     let start: UInt64
     let size: UInt64
-    /// The region begins with a 64-bit Mach-O header: a whole image is mapped here.
-    let startsWithMachO: Bool
+    /// `filetype` of the 64-bit Mach-O header the region begins with (a whole image is mapped
+    /// here), or nil if it does not begin with one.
+    let machOFileType: UInt32?
+    /// Last path component of the image's LC_ID_DYLIB install name, if it has one.
+    var installName: String? = nil
+    /// The image's LC_UUID, if it has one.
+    var uuid: UUID? = nil
+
+    var startsWithMachO: Bool { machOFileType != nil }
 
     var range: Range<UInt64> { start..<(start + size) }
 }
@@ -38,18 +45,87 @@ enum MemoryScan {
             }
             guard result == KERN_SUCCESS else { break }
             if info.protection & VM_PROT_EXECUTE != 0 {
-                let readable = info.protection & VM_PROT_READ != 0 && size >= 4
-                let magic = readable
-                    ? UnsafeRawPointer(bitPattern: UInt(address))?.loadUnaligned(as: UInt32.self)
-                    : nil
+                var fileType: UInt32?
+                var installName: String?
+                var uuid: UUID?
+                if info.protection & VM_PROT_READ != 0, size >= UInt(MemoryLayout<mach_header_64>.size),
+                   let header = UnsafeRawPointer(bitPattern: UInt(address)),
+                   header.loadUnaligned(as: UInt32.self) == MH_MAGIC_64 {
+                    fileType = header.loadUnaligned(fromByteOffset: 12, as: UInt32.self)
+                    (installName, uuid) = identity(header: header, available: UInt64(size))
+                }
+                #if targetEnvironment(simulator)
+                // The simulator runs a second dynamic linker, dyld_sim, that no image list names.
+                if fileType == UInt32(MH_DYLINKER) {
+                    address += size
+                    continue
+                }
+                #endif
                 regions.append(MemoryRegion(
-                    start: UInt64(address), size: UInt64(size), startsWithMachO: magic == MH_MAGIC_64))
+                    start: UInt64(address), size: UInt64(size), machOFileType: fileType,
+                    installName: installName, uuid: uuid))
             }
             let next = address.addingReportingOverflow(size)
             guard !next.overflow, size > 0 else { break }
             address = next.partialValue
         }
         return regions
+    }
+
+    /// What a Mach-O header says about its image: the LC_ID_DYLIB install name (last path
+    /// component) and the LC_UUID build ID. Reads only within the first `available` bytes.
+    static func identity(header: UnsafeRawPointer, available: UInt64) -> (installName: String?, uuid: UUID?) {
+        var installName: String?
+        var uuid: UUID?
+        let headerSize = UInt64(MemoryLayout<mach_header_64>.size)
+        guard available >= headerSize, header.loadUnaligned(as: UInt32.self) == MH_MAGIC_64 else { return (nil, nil) }
+        let ncmds = header.loadUnaligned(fromByteOffset: 16, as: UInt32.self)
+        let end = headerSize + UInt64(header.loadUnaligned(fromByteOffset: 20, as: UInt32.self))
+        guard end <= available else { return (nil, nil) }
+        var offset = headerSize
+        for _ in 0..<ncmds {
+            guard offset + UInt64(MemoryLayout<load_command>.size) <= end else { break }
+            let command = header.loadUnaligned(fromByteOffset: Int(offset), as: load_command.self)
+            guard command.cmdsize >= UInt32(MemoryLayout<load_command>.size),
+                  offset + UInt64(command.cmdsize) <= end else { break }
+            switch command.cmd {
+            case UInt32(LC_ID_DYLIB):
+                let nameOffset = UInt64(header.loadUnaligned(fromByteOffset: Int(offset) + 8, as: UInt32.self))
+                if nameOffset < UInt64(command.cmdsize) {
+                    let bytes = UnsafeRawBufferPointer(
+                        start: header.advanced(by: Int(offset + nameOffset)),
+                        count: Int(UInt64(command.cmdsize) - nameOffset))
+                    let path = String(decoding: bytes.prefix { $0 != 0 }, as: UTF8.self)
+                    installName = (path as NSString).lastPathComponent
+                }
+            case UInt32(LC_UUID) where command.cmdsize >= UInt32(MemoryLayout<uuid_command>.size):
+                uuid = UUID(uuid: header.loadUnaligned(fromByteOffset: Int(offset) + 8, as: uuid_t.self))
+            default:
+                break
+            }
+            offset += UInt64(command.cmdsize)
+        }
+        return (installName, uuid)
+    }
+
+    static func dylibInstallName(header: UnsafeRawPointer, available: UInt64) -> String? {
+        identity(header: header, available: available).installName
+    }
+
+    /// LC_UUIDs of every image in dyld's list and of dyld itself. A Mach-O region outside known
+    /// code that carries one of these is a remapped alias of a loaded image, not an injected one:
+    /// libobjc's block trampolines remap libobjc-trampolines.dylib's first pages, header included
+    /// (found on device, 2026-12-06). Matching by UUID, not by name: the name is attacker-controlled.
+    @Sendable static func knownImageUUIDs() -> Set<UUID> {
+        var uuids = Set<UUID>()
+        for index in 0..<_dyld_image_count() {
+            guard let header = _dyld_get_image_header(index) else { continue }
+            if let uuid = identity(header: UnsafeRawPointer(header), available: .max).uuid { uuids.insert(uuid) }
+        }
+        if let dyld = dyldHeader(), let uuid = identity(header: UnsafeRawPointer(dyld.header), available: .max).uuid {
+            uuids.insert(uuid)
+        }
+        return uuids
     }
 
     /// Address ranges of code the system knows about: the executable segments of every image in

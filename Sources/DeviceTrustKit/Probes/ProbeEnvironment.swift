@@ -15,6 +15,7 @@ struct ProbeEnvironment: Sendable {
     var hardwareModel: @Sendable () -> String
     var executableRegions: @Sendable () -> [MemoryRegion]
     var knownCodeRanges: @Sendable () -> [Range<UInt64>]
+    var knownImageUUIDs: @Sendable () -> Set<UUID>
 
     static let live = ProbeEnvironment(
         fileExists: { FileManager.default.fileExists(atPath: $0) },
@@ -38,7 +39,8 @@ struct ProbeEnvironment: Sendable {
         mainBinaryCryptID: MachOInspector.mainBinaryCryptID,
         hardwareModel: Sysctl.hardwareModel,
         executableRegions: MemoryScan.executableRegions,
-        knownCodeRanges: MemoryScan.knownCodeRanges
+        knownCodeRanges: MemoryScan.knownCodeRanges,
+        knownImageUUIDs: MemoryScan.knownImageUUIDs
     )
 }
 

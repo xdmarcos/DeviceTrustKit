@@ -16,8 +16,9 @@ extension ProbeEnvironment {
             hasEmbeddedProvisioningProfile: { false },
             mainBinaryCryptID: { 1 },
             hardwareModel: { "iPhone17,1" },
-            executableRegions: { [MemoryRegion(start: 0x1_0000_0000, size: 0x4000, startsWithMachO: true)] },
-            knownCodeRanges: { [0x1_0000_0000..<0x1_0000_8000] }
+            executableRegions: { [MemoryRegion(start: 0x1_0000_0000, size: 0x4000, machOFileType: UInt32(MH_DYLIB))] },
+            knownCodeRanges: { [0x1_0000_0000..<0x1_0000_8000] },
+            knownImageUUIDs: { [] }
         )
     }
 }
@@ -73,26 +74,83 @@ struct IntegrityProbeTests {
     @Test func debuggerMappedGadgetIsDetectedAsHiddenMachO() {
         var env = ProbeEnvironment.clean()
         env.executableRegions = {
-            [MemoryRegion(start: 0x1_0000_0000, size: 0x4000, startsWithMachO: true),   // the app: known
-             MemoryRegion(start: 0x2_8000_0000, size: 0x2_0000, startsWithMachO: true)] // injected gadget
+            [MemoryRegion(start: 0x1_0000_0000, size: 0x4000, machOFileType: UInt32(MH_DYLIB)),   // the app: known
+             MemoryRegion(start: 0x2_8000_0000, size: 0x2_0000, machOFileType: UInt32(MH_DYLIB),
+                          installName: "FridaGadget.dylib")] // injected gadget
         }
-        #expect(HookProbe.indicators(env) == ["hidden-macho:0x280000000+128K"])
+        #expect(HookProbe.indicators(env) == ["hidden-macho:dylib:FridaGadget.dylib@0x280000000+128K"])
+    }
+
+    // Regression for the clean device run (2026-12-06): libobjc's block trampolines remap
+    // libobjc-trampolines.dylib's first pages, Mach-O header included, to a new address.
+    @Test func remappedAliasOfALoadedImageIsNotReported() {
+        let trampolines = UUID()
+        var env = ProbeEnvironment.clean()
+        env.knownImageUUIDs = { [trampolines] }
+        env.executableRegions = {
+            [MemoryRegion(start: 0x1_00E9_C000, size: 0xC000, machOFileType: UInt32(MH_DYLIB),
+                          installName: "libobjc-trampolines.dylib", uuid: trampolines)]
+        }
+        #expect(HookProbe.indicators(env).isEmpty)
+    }
+
+    // The name is attacker-controlled: a gadget renamed to look like the trampolines is still
+    // caught because its UUID belongs to no loaded image.
+    @Test func renamedGadgetIsStillReported() {
+        var env = ProbeEnvironment.clean()
+        env.knownImageUUIDs = { [UUID()] }
+        env.executableRegions = {
+            [MemoryRegion(start: 0x2_8000_0000, size: 0x2_0000, machOFileType: UInt32(MH_DYLIB),
+                          installName: "libobjc-trampolines.dylib", uuid: UUID())]
+        }
+        #expect(HookProbe.indicators(env) == ["hidden-macho:dylib:libobjc-trampolines.dylib@0x280000000+128K"])
     }
 
     @Test func otherUnknownExecutableMemoryIsReportedWithLowerConfidence() {
         var env = ProbeEnvironment.clean()
-        env.executableRegions = { [MemoryRegion(start: 0x3_0000_0000, size: 0x4000, startsWithMachO: false)] }
-        #expect(HookProbe.indicators(env) == ["unbacked-exec:0x300000000+16K"])
+        env.executableRegions = { [MemoryRegion(start: 0x3_0000_0000, size: 0x4000, machOFileType: nil)] }
+        #expect(HookProbe.indicators(env) == ["unbacked-exec:@0x300000000+16K"])
     }
 
     @Test func executableMemoryOverlappingKnownCodeIsNotReported() {
         // vm_region can merge or split regions differently from segment boundaries.
         let known: [Range<UInt64>] = [0x1_0000_0000..<0x1_0000_8000, 0x1_8000_0000..<0x1_9000_0000]
         let regions = [
-            MemoryRegion(start: 0x1_0000_4000, size: 0x8000, startsWithMachO: false),   // straddles the end
-            MemoryRegion(start: 0x1_8800_0000, size: 0x4000, startsWithMachO: true),    // inside the cache
+            MemoryRegion(start: 0x1_0000_4000, size: 0x8000, machOFileType: nil),   // straddles the end
+            MemoryRegion(start: 0x1_8800_0000, size: 0x4000, machOFileType: UInt32(MH_DYLIB)),    // inside the cache
         ]
         #expect(HookProbe.unknownCodeIndicators(regions: regions, known: known).isEmpty)
+    }
+
+    @Test func dylibInstallNameIsReadFromHeader() {
+        // mach_header_64 + LC_ID_DYLIB with its path right after the command.
+        let path = "@executable_path/Frameworks/FridaGadget.dylib"
+        var command = dylib_command()
+        command.cmd = UInt32(LC_ID_DYLIB)
+        command.dylib.name.offset = UInt32(MemoryLayout<dylib_command>.size)
+        let pathBytes = Array(path.utf8) + [0, 0, 0, 0, 0, 0, 0]
+        command.cmdsize = UInt32(MemoryLayout<dylib_command>.size + pathBytes.count)
+        var header = mach_header_64()
+        header.magic = MH_MAGIC_64
+        header.filetype = UInt32(MH_DYLIB)
+        header.ncmds = 1
+        header.sizeofcmds = command.cmdsize
+        var bytes = withUnsafeBytes(of: header) { Array($0) }
+        bytes += withUnsafeBytes(of: command) { Array($0) }
+        bytes += pathBytes
+        let name = bytes.withUnsafeBytes {
+            MemoryScan.dylibInstallName(header: $0.baseAddress!, available: UInt64($0.count))
+        }
+        #expect(name == "FridaGadget.dylib")
+        let identity = bytes.withUnsafeBytes {
+            MemoryScan.identity(header: $0.baseAddress!, available: UInt64($0.count))
+        }
+        #expect(identity.uuid == nil)  // this header has no LC_UUID
+        // Truncated: the load commands do not fit in the region, so nothing is read past it.
+        let truncated = bytes.withUnsafeBytes {
+            MemoryScan.dylibInstallName(header: $0.baseAddress!, available: 40)
+        }
+        #expect(truncated == nil)
     }
 
     @Test func executableSegmentsAreReadFromLoadCommandsAndSlid() {
@@ -173,6 +231,23 @@ private struct SyntheticImage {
         buffer.storeBytes(of: header, as: mach_header_64.self)
         buffer.storeBytes(of: encryption, toByteOffset: headerSize, as: encryption_info_command_64.self)
         return body(buffer.assumingMemoryBound(to: mach_header.self))
+    }
+}
+
+@Suite("Live memory scan")
+struct LiveMemoryScanTests {
+    /// Runs the real scan in the test process: an uninstrumented process must have no executable
+    /// Mach-O image that the scan cannot account for. A device run reported the app's own main
+    /// executable as `hidden-macho` (2026-12-06), so each hit is described for diagnosis.
+    @Test func uninstrumentedProcessHasNoHiddenMachO() {
+        let regions = MemoryScan.executableRegions()
+        let known = MemoryScan.knownCodeRanges()
+        #expect(!regions.isEmpty)
+        #expect(!known.isEmpty)
+        let hidden = HookProbe.unknownCodeIndicators(
+            regions: regions, known: known, knownUUIDs: MemoryScan.knownImageUUIDs())
+            .filter { $0.hasPrefix("hidden-macho:") }
+        #expect(hidden.isEmpty, "hidden Mach-O regions: \(hidden)")
     }
 }
 
