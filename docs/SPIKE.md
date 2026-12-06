@@ -319,7 +319,8 @@ SSL pinning, jailbreak checks and pentest remediation. What I had *not* done:
     profile and an unencrypted binary, so the "clean" baseline for `repackagingIndicators` (App
     Store / TestFlight) has never been observed, only assumed (see the repackaging finding above).
 - **Binary size (v0.1.0):** 148 KB for the device slice (arm64), 276 KB for the simulator
-  slice (arm64 + x86_64), with library evolution on.
+  slice (arm64 + x86_64), with library evolution on. **v0.2.0:** 184 KB device (+36 KB) and
+  328 KB simulator (+52 KB), from the memory scan and the gesture tracker (CI, 2026-12-06).
 
 ## Talking points this gives me
 

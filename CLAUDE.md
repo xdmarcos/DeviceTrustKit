@@ -69,7 +69,7 @@ and say so.
     per finger, `PoseStats` at touch-down; tested with fake fingers) plus the UIKit glue
     (`UIWindow.sendEvent` swizzle, `event.touches(for: window)`).
   - `Identity/AppAttest.swift`, `Signals.swift` (schema v1).
-- Binary size v0.1.0: 148 KB device slice, 276 KB simulator slice.
+- Binary size: v0.1.0 148 KB device / 276 KB simulator slice; v0.2.0 184 KB / 328 KB (CI, 2026-12-06).
 
 ## Findings so far (details in SPIKE.md)
 
@@ -86,38 +86,43 @@ and say so.
    `libobjc-trampolines.dylib` (device, libobjc remaps its first pages); fixed by matching the
    region's LC_UUID against loaded images, not by name. A 3-line Frida hook on the exported
    `HookProbe.indicators` empties `hookIndicators` anyway: the case for server-side scoring.
+7. Behavior capture (2.3): the raw per-event stream was mostly `moved`/`stationary` noise, one
+   scroll evicted every tap, `force` is always 0, timestamps leaked boot time. Reworked to one
+   `GestureSample` per finger; ~23x smaller, taps kept, pose spread separates hand from desk.
+   Instruments: 0.26% of CPU samples, no measurable power difference; the accelerometer read
+   now happens only at touch-down.
+8. Dump comparison: a Frida-bypassed report equalled an old-SDK report (probe changed under the
+   same `sdkVersion`) -> 0.2.0 + CHANGELOG + test. "Debugger without `dyld-insert-libraries`" marks
+   a non-Xcode debugger. No distribution-build (TestFlight/App Store) dump exists yet.
 
-## State at handoff (2026-12-06)
+## State at handoff (2026-12-06, end of day)
 
-- Done and verified on device (iPhone 11 Pro Max, iOS 26.7.3, unless noted): 1.1-1.6, 2.1 reinstall,
-  2.2 App Attest (both phones), 2.4 XCFramework, 2.5 CI, 2.6 screen capture; second device/iOS
-  (iPhone 16 Pro Max, iOS 27.2.1: dumps identical except model and OS, reinstall re-verified);
-  publish; Go verifier (`verifier/`, run `go test ./...` there; Go installed with Homebrew).
-- **1.6 completed this session (2026-12-06).** Memory-scan hook detection, both false positives
-  fixed, compact address-free indicator format, and the 3-line Frida bypass. All in SPIKE.md
-  Findings and PLAN.md. 27 tests pass. New dumps: `docs/signal-dumps/iphone11-ios26-*-memscan*.json`
-  (homescreen, xcode, frida, and `-compact` variants), `…-frida-bypassed.json`. Install IDs in all
-  dumps are truncated to the first block (e.g. `E5851C63…`); keep doing that, never full UUIDs.
+- **Every PLAN.md item is ticked**, all pushed (`main` = `origin/main` at the handoff commit),
+  CI green (Swift tests, XCFramework, Go verifier). Verified on device (iPhone 11 Pro Max,
+  iOS 26.7.3, unless noted): 1.1-1.6, 2.1-2.6, both iPhones for reinstall and App Attest, the
+  dump comparison, the Publish "In short" block at the top of SPIKE.md Findings.
+- **Evidence:** `docs/signal-dumps/` (install IDs truncated to the first block, e.g. `E5851C63…`;
+  keep doing that). Behavior: `…-behavior-{before,after}-*.json`, `…-behavior-instruments.md`
+  (the `.trace` files stay outside the repo, `~/Desktop/dtk-traces/`; their `-off` files hold two
+  runs, run 2 is the real "off"). Simulator: `simulator-ios27-xcode.json`.
+- **DemoApp:** *Copy JSON*, *Copy attestation* (feed to `go run ./cmd/verify-attestation -app-id
+  <team>.<bundle id>` within ~3 days), *Copy behavior JSON*, a persisted *Behavior capture* toggle
+  (off + relaunch = swizzle never installed, the clean Instruments baseline), and
+  `identifierForVendor` (keep it).
+- **Instruments:** Xcode 27.2 has Power Profiler, not Energy Log. Read traces with `xctrace show`;
+  `xctrace symbolicate` resolves SDK frames only partly, so use `atos -o <Release dSYM> -l <load
+  address>` (load address = frame address minus its `+offset`).
 - **Frida setup** (gitignored under `DemoApp/Frida/`): `.venv` (frida 17.31.0), `FridaGadget.dylib`.
-  Attack run: `source DemoApp/Frida/.venv/bin/activate` then
+  `source DemoApp/Frida/.venv/bin/activate`, then
   `frida -U -f dev.xdmgz.devicetrustkit.demo --aux "gadget=(string)$PWD/DemoApp/Frida/FridaGadget.dylib"`.
-  Note Frida 17 dropped static `Module.getExportByName`; use `Process.getModuleByName(...).getExportByName`.
-  The `Debug-Frida` scheme/config embeds the gadget but crashes from the home screen on iOS 26
-  (gadget needs a debugger) — use the `frida -U -f` path above, not the embedded build.
-- DemoApp has *Copy attestation* (JSON: keyID, challenge, attestation object, base64). Feed it to
-  `go run ./cmd/verify-attestation -app-id <team>.<bundle id>` within ~3 days of capture.
-- **Unpushed:** at this handoff local `main` was ~8 commits ahead of `origin/main`. Check
-  `git status -sb` and push when ready; CI runs the verifier job and the Swift tests.
-- Optional App Attest follow-ups: assertions (`generateAssertion` + counter), persisting the key ID.
-- **Next, in order:**
-  1. **2.3 behavior capture + Instruments** — the last unstarted SDK item. Start by reading
-     `Behavior/BehaviorCapture.swift` and proposing what to capture before any device step.
-  2. **AI-assisted dump comparison** across all of `docs/signal-dumps/`. Frida + bypassed dumps now
-     present; **still missing a simulator dump** — capture one first.
-  3. The Publish "Findings" lines.
-- The DemoApp shows `identifierForVendor` (added for the 2.1 diagnosis). Keep it: it's useful
-  for future identity checks.
-- Xcode workspaces/schemes: open the repo-root folder as a workspace for package tests
-  (`RunAllTests`), the DemoApp project for the app. Workspace ids change per session — list first.
-  Active scheme for the app build this session was `DemoApp`, destination xdmProMax11 (physical;
-  the user runs device steps by hand).
+  Frida 17: use `Process.getModuleByName(...).getExportByName`. The `Debug-Frida` embedded build
+  crashes from the home screen on iOS 26; use the `frida -U -f` path.
+- **Simulator taps:** the plugin's device-interaction session expired before a subagent could use
+  it; asking the user to click in the Simulator and reading `xcrun simctl pbpaste` was quicker.
+- **Optional follow-ups (not in the plan):** App Attest assertions (`generateAssertion` + counter)
+  in the SDK and the Go verifier; a TestFlight build to get the missing distribution-build
+  baseline for `repackagingIndicators`; bump `actions/checkout`/`actions/setup-go` in `ci.yml`
+  (CI warns they target the deprecated Node 20).
+- Xcode: open the repo-root folder as a workspace for package tests (`RunAllTests`), the DemoApp
+  project for the app. Workspace ids change per session: list first. The DemoApp destination was
+  switched back to xdmProMax11 after the simulator dump.
