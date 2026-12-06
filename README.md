@@ -26,6 +26,26 @@ DeviceTrustKit is a **dynamic** framework: in the host app, set it to **Embed & 
 Host apps that use App Attest need the `com.apple.developer.devicecheck.appattest-environment`
 entitlement on **their own** target.
 
+## Scoring on the server
+
+Every on-device check can be patched away by an attacker who controls the process, so weigh
+signals together and against things the client cannot forge. Some rules this spike verified
+on real devices (details in [docs/SPIKE.md](docs/SPIKE.md)):
+
+- **A debugger in a production build is high risk on its own.** On iOS 26, Frida on a
+  non-jailbroken device only runs under its own debugger (`frida -U -f`), and the gadget it
+  injects is invisible to dyld. `debuggerAttached: true` can be the only client signal left.
+- **A debugger needs a development-signed app** (`get-task-allow`). An App Store build cannot be
+  debugged, so an attacker must re-sign it with their own team. App Attest's App ID hash then no
+  longer matches yours, and your server rejects the attestation. Treat a missing or failed
+  attestation together with `debuggerAttached` as tampering.
+- **`hookIndicators`**: `image:` and `port:` catch dyld-loaded hooking libraries;
+  `hidden-macho:` (a Mach-O image in executable memory that dyld does not list) catches a
+  debugger-injected one. `unbacked-exec:` is weaker evidence: score it, don't block on it.
+- **Context changes meaning.** Development builds carry `embedded-provisioning-profile` and
+  `unencrypted-main-binary`; Xcode runs add `dyld-insert-libraries`. Judge them against the
+  build you shipped, not in isolation.
+
 ## Working on it
 
 | To… | Open / run |

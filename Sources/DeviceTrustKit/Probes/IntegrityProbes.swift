@@ -34,7 +34,25 @@ enum HookProbe {
             .filter { image in imageMarkers.contains { image.lowercased().contains($0) } }
             .map { "image:\(($0 as NSString).lastPathComponent)" }
         if env.isLocalPortOpen(fridaDefaultPort) { hits.append("port:\(fridaDefaultPort)") }
+        hits += unknownCodeIndicators(regions: env.executableRegions(), known: env.knownCodeRanges())
         return hits
+    }
+
+    /// Executable memory that no known image accounts for. Name checks miss a gadget that a
+    /// debugger mapped in without dyld (Frida on stock iOS 26), but its code still has to be
+    /// executable somewhere.
+    /// - `hidden-macho:<start>+<KB>K`: the region starts with a Mach-O header that dyld does not
+    ///   list, i.e. a whole injected library. High confidence.
+    /// - `unbacked-exec:<start>+<KB>K`: other executable memory outside known code. Lower
+    ///   confidence: the system can remap legitimate code pages (e.g. trampolines).
+    /// A region that overlaps known code counts as known, to stay on the side of no false alarms.
+    static func unknownCodeIndicators(regions: [MemoryRegion], known: [Range<UInt64>]) -> [String] {
+        regions
+            .filter { region in !known.contains { $0.overlaps(region.range) } }
+            .map { region in
+                let kind = region.startsWithMachO ? "hidden-macho" : "unbacked-exec"
+                return "\(kind):0x\(String(region.start, radix: 16))+\(region.size / 1024)K"
+            }
     }
 }
 

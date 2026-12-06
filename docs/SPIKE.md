@@ -46,7 +46,7 @@ SSL pinning, jailbreak checks and pentest remediation. What I had *not* done:
 | Field | Source |
 |---|---|
 | `jailbreakIndicators` | Rootless (`/var/jb`) and classic jailbreak paths, sandbox write test, `DYLD_INSERT_LIBRARIES` |
-| `hookIndicators` | Loaded dyld images matching Frida / Substrate / ElleKit / libhooker / TweakInject / Cycript; frida-server port 27042 |
+| `hookIndicators` | Loaded dyld images matching Frida / Substrate / ElleKit / libhooker / TweakInject / Cycript; frida-server port 27042; executable memory no known image accounts for (`hidden-macho:` starts with a Mach-O header, `unbacked-exec:` otherwise) |
 | `debuggerAttached` | `sysctl` `P_TRACED` flag |
 | `isSimulator` | Compile-time target + `SIMULATOR_MODEL_IDENTIFIER` |
 | `repackagingIndicators` | `embedded.mobileprovision` present; `LC_ENCRYPTION_INFO_64.cryptid == 0` |

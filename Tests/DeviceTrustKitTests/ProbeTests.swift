@@ -15,7 +15,9 @@ extension ProbeEnvironment {
             isLocalPortOpen: { _ in false },
             hasEmbeddedProvisioningProfile: { false },
             mainBinaryCryptID: { 1 },
-            hardwareModel: { "iPhone17,1" }
+            hardwareModel: { "iPhone17,1" },
+            executableRegions: { [MemoryRegion(start: 0x1_0000_0000, size: 0x4000, startsWithMachO: true)] },
+            knownCodeRanges: { [0x1_0000_0000..<0x1_0000_8000] }
         )
     }
 }
@@ -64,6 +66,60 @@ struct IntegrityProbeTests {
         var env = ProbeEnvironment.clean()
         env.isLocalPortOpen = { $0 == 27042 }
         #expect(HookProbe.indicators(env) == ["port:27042"])
+    }
+
+    // Regression for the iOS 26 Frida finding (2026-12-06): `frida -U -f` maps its gadget through
+    // the debugger, so dyld never lists it and the name and port checks report nothing.
+    @Test func debuggerMappedGadgetIsDetectedAsHiddenMachO() {
+        var env = ProbeEnvironment.clean()
+        env.executableRegions = {
+            [MemoryRegion(start: 0x1_0000_0000, size: 0x4000, startsWithMachO: true),   // the app: known
+             MemoryRegion(start: 0x2_8000_0000, size: 0x2_0000, startsWithMachO: true)] // injected gadget
+        }
+        #expect(HookProbe.indicators(env) == ["hidden-macho:0x280000000+128K"])
+    }
+
+    @Test func otherUnknownExecutableMemoryIsReportedWithLowerConfidence() {
+        var env = ProbeEnvironment.clean()
+        env.executableRegions = { [MemoryRegion(start: 0x3_0000_0000, size: 0x4000, startsWithMachO: false)] }
+        #expect(HookProbe.indicators(env) == ["unbacked-exec:0x300000000+16K"])
+    }
+
+    @Test func executableMemoryOverlappingKnownCodeIsNotReported() {
+        // vm_region can merge or split regions differently from segment boundaries.
+        let known: [Range<UInt64>] = [0x1_0000_0000..<0x1_0000_8000, 0x1_8000_0000..<0x1_9000_0000]
+        let regions = [
+            MemoryRegion(start: 0x1_0000_4000, size: 0x8000, startsWithMachO: false),   // straddles the end
+            MemoryRegion(start: 0x1_8800_0000, size: 0x4000, startsWithMachO: true),    // inside the cache
+        ]
+        #expect(HookProbe.unknownCodeIndicators(regions: regions, known: known).isEmpty)
+    }
+
+    @Test func executableSegmentsAreReadFromLoadCommandsAndSlid() {
+        // mach_header_64 + __TEXT (r-x) + __DATA (rw-), built in memory.
+        var header = mach_header_64()
+        header.magic = MH_MAGIC_64
+        header.ncmds = 2
+        func segment(_ name: String, vmaddr: UInt64, vmsize: UInt64, prot: vm_prot_t) -> segment_command_64 {
+            var command = segment_command_64()
+            command.cmd = UInt32(LC_SEGMENT_64)
+            command.cmdsize = UInt32(MemoryLayout<segment_command_64>.size)
+            command.vmaddr = vmaddr
+            command.vmsize = vmsize
+            command.initprot = prot
+            withUnsafeMutableBytes(of: &command.segname) { $0.copyBytes(from: Array(name.utf8)) }
+            return command
+        }
+        let text = segment("__TEXT", vmaddr: 0x1_0000_0000, vmsize: 0x8000, prot: VM_PROT_READ | VM_PROT_EXECUTE)
+        let data = segment("__DATA", vmaddr: 0x1_0000_8000, vmsize: 0x4000, prot: VM_PROT_READ | VM_PROT_WRITE)
+        var bytes = withUnsafeBytes(of: header) { Array($0) }
+        bytes += withUnsafeBytes(of: text) { Array($0) }
+        bytes += withUnsafeBytes(of: data) { Array($0) }
+
+        let ranges = bytes.withUnsafeBytes {
+            MemoryScan.executableSegments(of: $0.baseAddress!.assumingMemoryBound(to: mach_header.self), slide: 0x4000)
+        }
+        #expect(ranges == [0x1_0000_4000..<0x1_0000_C000])
     }
 
     @Test func repackagedBuildIsReported() {

@@ -13,6 +13,8 @@ struct ProbeEnvironment: Sendable {
     var hasEmbeddedProvisioningProfile: @Sendable () -> Bool
     var mainBinaryCryptID: @Sendable () -> UInt32?
     var hardwareModel: @Sendable () -> String
+    var executableRegions: @Sendable () -> [MemoryRegion]
+    var knownCodeRanges: @Sendable () -> [Range<UInt64>]
 
     static let live = ProbeEnvironment(
         fileExists: { FileManager.default.fileExists(atPath: $0) },
@@ -34,7 +36,9 @@ struct ProbeEnvironment: Sendable {
             Bundle.main.path(forResource: "embedded", ofType: "mobileprovision") != nil
         },
         mainBinaryCryptID: MachOInspector.mainBinaryCryptID,
-        hardwareModel: Sysctl.hardwareModel
+        hardwareModel: Sysctl.hardwareModel,
+        executableRegions: MemoryScan.executableRegions,
+        knownCodeRanges: MemoryScan.knownCodeRanges
     )
 }
 
