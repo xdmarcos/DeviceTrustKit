@@ -1,0 +1,100 @@
+{
+  "droppedGestures" : 0,
+  "gestures" : [
+    {
+      "cancelled" : false,
+      "duration" : 0.091,
+      "id" : 0,
+      "maxForce" : 0,
+      "maxRadius" : 36.3,
+      "moveCount" : 0,
+      "netDisplacement" : 0,
+      "pathLength" : 0,
+      "start" : 1.001
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.099,
+      "id" : 1,
+      "maxForce" : 0,
+      "maxRadius" : 36.3,
+      "moveCount" : 0,
+      "netDisplacement" : 0,
+      "pathLength" : 0,
+      "start" : 1.343
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.091,
+      "id" : 2,
+      "maxForce" : 0,
+      "maxRadius" : 12.1,
+      "moveCount" : 0,
+      "netDisplacement" : 0,
+      "pathLength" : 0,
+      "start" : 1.71
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.099,
+      "id" : 3,
+      "maxForce" : 0,
+      "maxRadius" : 24.2,
+      "moveCount" : 0,
+      "netDisplacement" : 0,
+      "pathLength" : 0,
+      "start" : 1.71
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.107,
+      "id" : 4,
+      "maxForce" : 0,
+      "maxRadius" : 36.3,
+      "moveCount" : 0,
+      "netDisplacement" : 0,
+      "pathLength" : 0,
+      "start" : 2.076
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.107,
+      "id" : 5,
+      "maxForce" : 0,
+      "maxRadius" : 36.3,
+      "moveCount" : 0,
+      "netDisplacement" : 0,
+      "pathLength" : 0,
+      "start" : 2.41
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.217,
+      "id" : 6,
+      "maxForce" : 0,
+      "maxRadius" : 24.2,
+      "moveCount" : 8,
+      "netDisplacement" : 121.5,
+      "pathLength" : 123.7,
+      "start" : 4.452
+    },
+    {
+      "cancelled" : false,
+      "duration" : 0.083,
+      "id" : 7,
+      "maxForce" : 0,
+      "maxRadius" : 24.2,
+      "moveCount" : 0,
+      "netDisplacement" : 0,
+      "pathLength" : 0,
+      "start" : 5.41
+    }
+  ],
+  "motion" : {
+    "meanX" : 0.0075,
+    "meanY" : -0.0533,
+    "meanZ" : -0.9813,
+    "samples" : 8,
+    "spread" : 0.0582
+  }
+}

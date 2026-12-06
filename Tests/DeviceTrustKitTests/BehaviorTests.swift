@@ -127,6 +127,30 @@ struct BehaviorCaptureTests {
         #expect(motion == MotionSummary(samples: 1, meanX: -0.1, meanY: -0.79, meanZ: -0.63, spread: 0))
     }
 
+    /// Regression (Instruments, 2026-12-06): the accelerometer was read on every touch event,
+    /// half of the SDK's own samples while scrolling, though only touch-down uses it.
+    @Test func accelerometerIsReadOnlyForEventsWithATouchDown() throws {
+        var tracker = GestureTracker(origin: 0)
+        var reads = 0
+        let readPose = { () -> Vector3? in reads += 1; return Vector3(x: 0, y: -0.6, z: -0.8) }
+        let scroll = Finger(), tap = Finger()
+
+        tracker.handle([touch(scroll, .began, at: 1)], readPose: readPose)
+        for frame in 1...60 {
+            tracker.handle([touch(scroll, .moved, at: 1 + Double(frame) / 60, y: Double(frame))], readPose: readPose)
+        }
+        #expect(reads == 1) // one touch-down, 60 moves
+
+        // A second finger lands while the first moves: one read for the whole event.
+        tracker.handle([touch(scroll, .moved, at: 2.1, y: 61), touch(tap, .began, at: 2.1)], readPose: readPose)
+        tracker.handle([touch(scroll, .ended, at: 2.2, y: 61), touch(tap, .ended, at: 2.2)], readPose: readPose)
+        #expect(reads == 2)
+
+        let motion = try #require(tracker.snapshot.motion)
+        #expect(motion.samples == 2)
+        #expect(tracker.snapshot.gestures.count == 2)
+    }
+
     @Test func poseSpreadIsZeroOnADeskAndGrowsInAHand() {
         func spread(_ poses: [Vector3]) -> Double? {
             var tracker = GestureTracker(origin: 0)

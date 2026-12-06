@@ -102,6 +102,14 @@ struct GestureTracker {
         self.capacity = capacity
     }
 
+    /// Handles one `UIEvent`'s touches. `readPose` is called at most once, and only when a finger
+    /// touches down: reading the accelerometer allocates, and Instruments showed it on every
+    /// event (60/s while scrolling) when it was read unconditionally.
+    mutating func handle(_ events: [TouchEvent], readPose: () -> Vector3?) {
+        let reading = events.contains { $0.phase == .began } ? readPose() : nil
+        for e in events { handle(e, pose: reading) }
+    }
+
     /// `pose` is the latest accelerometer reading; it is recorded only at touch-down.
     mutating func handle(_ e: TouchEvent, pose reading: Vector3? = nil) {
         switch e.phase {
@@ -227,13 +235,10 @@ final class BehaviorCapture {
 
     func record(_ touches: Set<UITouch>) {
         guard capturing, tracker != nil else { return }
-        let pose = motionManager.accelerometerData.map {
-            Vector3(x: $0.acceleration.x, y: $0.acceleration.y, z: $0.acceleration.z)
-        }
-        for touch in touches {
-            guard let phase = TouchPhase(touch.phase) else { continue }
+        let events = touches.compactMap { touch -> TouchEvent? in
+            guard let phase = TouchPhase(touch.phase) else { return nil }
             let point = touch.location(in: nil) // window coordinates
-            tracker?.handle(TouchEvent(
+            return TouchEvent(
                 finger: ObjectIdentifier(touch),
                 phase: phase,
                 timestamp: touch.timestamp,
@@ -241,7 +246,12 @@ final class BehaviorCapture {
                 y: Double(point.y),
                 radius: Double(touch.majorRadius),
                 force: Double(touch.force)
-            ), pose: pose)
+            )
+        }
+        tracker?.handle(events) {
+            motionManager.accelerometerData.map {
+                Vector3(x: $0.acceleration.x, y: $0.acceleration.y, z: $0.acceleration.z)
+            }
         }
     }
 

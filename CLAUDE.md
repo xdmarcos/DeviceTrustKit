@@ -51,7 +51,7 @@ and say so.
   local package reference `../../DeviceTrustKit`, DeviceTrustKit **Embed & Sign** (without it the
   app crashes at launch on device; the simulator hides this).
 - Tests: Swift Testing in `Tests/DeviceTrustKitTests/ProbeTests.swift` and `BehaviorTests.swift`,
-  38 test cases, all passing.
+  39 test cases, all passing.
   Every system call goes through `ProbeEnvironment` so probes are pure and fakeable.
 - Code map:
   - `Sources/DeviceTrustKit/DeviceTrust.swift`: the whole public API, plus an internal

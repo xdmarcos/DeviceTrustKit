@@ -246,6 +246,13 @@ SSL pinning, jailbreak checks and pentest remediation. What I had *not* done:
     the top frame.
   - Half of those samples read `CMMotionManager.accelerometerData` (an Objective-C object
     allocated per call) on every touch event, although the value is used only at touch-down.
+    Fixed the same day: `GestureTracker.handle(_:readPose:)` reads it at most once per event and
+    only when a finger touches down (regression test `accelerometerIsReadOnlyForEventsWithATouchDown`:
+    1 read for a touch-down plus 60 moves). Too small to show in a profile; it removes work the
+    profile showed was wasted, not a measured speed-up. Checked on the device after the fix:
+    8 gestures, `motion.samples` 8, including two fingers landing in the same event (ids 2 and 3,
+    both at 1.71 s: one read, two samples) and a straight swipe (123.7 pt path, 121.5 pt net)
+    (`docs/signal-dumps/iphone11-ios26-behavior-after-accel-fix.json`).
   - Power Profiler (60 s each): 7.9 %/h with capture on, 8.1 %/h off, app CPU impact 0.1 both,
     display 2.9 vs 2.7. No difference above noise. The accelerometer's cost would sit in system
     daemons, which this view does not attribute to the app.
