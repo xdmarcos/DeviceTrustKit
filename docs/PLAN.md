@@ -33,7 +33,9 @@ XCFramework script, CI); everything below marked `[x]` is built and verified.
       `--aux gadget=…` injects it instead, invisible to the name and port checks. The new
       memory-scan check reports it (`hidden-macho:dylib:FridaGadget.dylib`) and is clean on a
       normal launch (`docs/signal-dumps/iphone11-ios26-{homescreen,frida}-memscan.json`).
-      Still to do: compact the indicator format, then step 5 (bypass).
+      Compact format verified the same day (no addresses, one `unbacked-exec` summary):
+      `docs/signal-dumps/iphone11-ios26-{homescreen,xcode,frida}-memscan-compact.json`.
+      Still to do: step 5 (bypass).
 
 ## Weekend 2: identity, attestation, behavior, distribution
 

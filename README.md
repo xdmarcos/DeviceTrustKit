@@ -41,7 +41,10 @@ on real devices (details in [docs/SPIKE.md](docs/SPIKE.md)):
   attestation together with `debuggerAttached` as tampering.
 - **`hookIndicators`**: `image:` and `port:` catch dyld-loaded hooking libraries;
   `hidden-macho:` (a Mach-O image in executable memory that dyld does not list) catches a
-  debugger-injected one. `unbacked-exec:` is weaker evidence: score it, don't block on it.
+  debugger-injected one (`hidden-macho:<type>[:<name>]+<KB>K`; the name is a hint only, an
+  attacker chooses it). `unbacked-exec:<count>x+<KB>K` summarises other executable memory
+  outside known code: weaker evidence alone, score it, don't block on it. Under Frida it is
+  large (hundreds of regions, tens of MB). Indicators never carry memory addresses.
 - **Context changes meaning.** Development builds carry `embedded-provisioning-profile` and
   `unencrypted-main-binary`; Xcode runs add `dyld-insert-libraries`. Judge them against the
   build you shipped, not in isolation.

@@ -78,7 +78,7 @@ struct IntegrityProbeTests {
              MemoryRegion(start: 0x2_8000_0000, size: 0x2_0000, machOFileType: UInt32(MH_DYLIB),
                           installName: "FridaGadget.dylib")] // injected gadget
         }
-        #expect(HookProbe.indicators(env) == ["hidden-macho:dylib:FridaGadget.dylib@0x280000000+128K"])
+        #expect(HookProbe.indicators(env) == ["hidden-macho:dylib:FridaGadget.dylib+128K"])
     }
 
     // Regression for the clean device run (2026-12-06): libobjc's block trampolines remap
@@ -103,13 +103,37 @@ struct IntegrityProbeTests {
             [MemoryRegion(start: 0x2_8000_0000, size: 0x2_0000, machOFileType: UInt32(MH_DYLIB),
                           installName: "libobjc-trampolines.dylib", uuid: UUID())]
         }
-        #expect(HookProbe.indicators(env) == ["hidden-macho:dylib:libobjc-trampolines.dylib@0x280000000+128K"])
+        #expect(HookProbe.indicators(env) == ["hidden-macho:dylib:libobjc-trampolines.dylib+128K"])
     }
 
     @Test func otherUnknownExecutableMemoryIsReportedWithLowerConfidence() {
         var env = ProbeEnvironment.clean()
         env.executableRegions = { [MemoryRegion(start: 0x3_0000_0000, size: 0x4000, machOFileType: nil)] }
-        #expect(HookProbe.indicators(env) == ["unbacked-exec:@0x300000000+16K"])
+        #expect(HookProbe.indicators(env) == ["unbacked-exec:1x+16K"])
+    }
+
+    // Regression for the Frida run on device (2026-12-06): 869 per-region entries, 33 KB, each
+    // with an ASLR address. Now: image entries without addresses, one summary for the rest.
+    @Test func injectedGadgetReportIsCompactAndHasNoAddresses() {
+        var regions = [MemoryRegion(start: 0x1_0380_0000, size: 0x8000, machOFileType: UInt32(MH_DYLIB),
+                                    installName: "FridaGadget.dylib", uuid: UUID())]
+        regions += (1...863).map { MemoryRegion(start: 0x1_0380_0000 + UInt64($0) * 0x8000, size: 0x8000, machOFileType: nil) }
+        regions.append(MemoryRegion(start: 0x3_0000_0000, size: 0x1C000, machOFileType: nil))
+        let hits = HookProbe.unknownCodeIndicators(regions: regions, known: [])
+        #expect(hits == ["hidden-macho:dylib:FridaGadget.dylib+32K", "unbacked-exec:864x+27728K"])
+        #expect(!hits.contains { $0.contains("@") || $0.contains("0x") })
+    }
+
+    @Test func hiddenMachOEntriesAndNamesAreCapped() {
+        let longName = String(repeating: "a", count: 500) + ".dylib"
+        let regions = (0..<20).map {
+            MemoryRegion(start: UInt64($0) * 0x1_0000, size: 0x4000, machOFileType: UInt32(MH_DYLIB),
+                         installName: longName, uuid: UUID())
+        }
+        let hits = HookProbe.unknownCodeIndicators(regions: regions, known: [])
+        #expect(hits.count == HookProbe.maxHiddenMachO + 1)
+        #expect(hits.last == "hidden-macho:more:12")
+        #expect(hits[0] == "hidden-macho:dylib:\(String(repeating: "a", count: HookProbe.maxInstallNameLength))+16K")
     }
 
     @Test func executableMemoryOverlappingKnownCodeIsNotReported() {

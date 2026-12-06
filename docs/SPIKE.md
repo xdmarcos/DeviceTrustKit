@@ -173,7 +173,12 @@ SSL pinning, jailbreak checks and pentest remediation. What I had *not* done:
     (apparently mapped chunk by chunk by the injector); the other few are probably Frida's
     runtime code. `debuggerAttached: true` as before.
   - The raw list is a problem in itself: 869 entries, 33 KB, and every entry leaks an ASLR
-    address. Next change: drop addresses, summarise `unbacked-exec`, cap `hidden-macho`.
+    address. Fixed the same day: no addresses, one `unbacked-exec:<count>x+<KB>K` summary,
+    `hidden-macho` capped at 8 entries and names at 64 characters. Re-run on device: Frida gives
+    `["hidden-macho:dylib:FridaGadget.dylib+32K", "unbacked-exec:868x+27840K"]`; the home-screen
+    launch and an Xcode-attached launch give `[]` (`iphone11-ios26-*-memscan-compact.json`).
+  - So `debuggerAttached` alone cannot tell a developer's LLDB from Frida's debugger, but the
+    memory scan can: Xcode's debugger leaves no unknown executable memory, Frida leaves ~27 MB.
 - **Binary size (v0.1.0):** 148 KB for the device slice (arm64), 276 KB for the simulator
   slice (arm64 + x86_64), with library evolution on.
 

@@ -1,0 +1,23 @@
+{
+  "collectedAt" : "2026-12-06T13:54:45Z",
+  "debuggerAttached" : true,
+  "hardwareModel" : "iPhone12,5",
+  "hookIndicators" : [
+    "hidden-macho:dylib:FridaGadget.dylib+32K",
+    "unbacked-exec:868x+27840K"
+  ],
+  "installID" : "E5851C63…",
+  "isSimulator" : false,
+  "jailbreakIndicators" : [
+
+  ],
+  "osVersion" : "26.7.3",
+  "reinstallDetected" : false,
+  "repackagingIndicators" : [
+    "embedded-provisioning-profile",
+    "unencrypted-main-binary"
+  ],
+  "schemaVersion" : 1,
+  "screenCaptured" : false,
+  "sdkVersion" : "0.1.0"
+}

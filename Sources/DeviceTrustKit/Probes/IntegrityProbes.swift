@@ -43,28 +43,46 @@ enum HookProbe {
     /// Executable memory that no known image accounts for. Name checks miss a gadget that a
     /// debugger mapped in without dyld (Frida on stock iOS 26), but its code still has to be
     /// executable somewhere.
-    /// - `hidden-macho:<type>[:<install name>]@<start>+<KB>K`: the region starts with a Mach-O
-    ///   header (type `dylib`, `execute`, `bundle`, `dylinker` or `type<N>`) that dyld does not
-    ///   list, i.e. a whole injected image. High confidence; Frida's gadget is a `dylib`. The
-    ///   install name (last path component of LC_ID_DYLIB) is attacker-controlled: a hint, not proof.
-    /// - `unbacked-exec:@<start>+<KB>K`: other executable memory outside known code. Lower
-    ///   confidence: the system can remap legitimate code pages (e.g. trampolines).
+    /// - `hidden-macho:<type>[:<install name>]+<KB>K`: the region starts with a Mach-O header
+    ///   (type `dylib`, `execute`, `bundle`, `dylinker` or `type<N>`) that dyld does not list,
+    ///   i.e. a whole injected image. High confidence; Frida's gadget is a `dylib`. The install
+    ///   name (last path component of LC_ID_DYLIB) is attacker-controlled: a hint, not proof.
+    ///   At most `maxHiddenMachO` entries, then `hidden-macho:more:<N>`.
+    /// - `unbacked-exec:<count>x+<KB>K`: one summary of all other executable memory outside
+    ///   known code (region count, total size). Lower confidence on its own; under Frida it is
+    ///   hundreds of regions (the gadget's code, mapped in chunks), so it is never listed per region.
+    /// No addresses: they would leak this launch's ASLR layout in every payload, and the server
+    /// does not need them to score.
     /// A region that overlaps known code counts as known, to stay on the side of no false alarms.
     /// So does a Mach-O region whose LC_UUID belongs to a loaded image: a remapped alias, such as
     /// libobjc's block trampolines (a copy of libobjc-trampolines.dylib's first pages).
     static func unknownCodeIndicators(
         regions: [MemoryRegion], known: [Range<UInt64>], knownUUIDs: Set<UUID> = []
     ) -> [String] {
-        regions
+        let unknown = regions
             .filter { region in !known.contains { $0.overlaps(region.range) } }
             .filter { region in region.uuid.map { !knownUUIDs.contains($0) } ?? true }
-            .map { region in
-                let location = "@0x\(String(region.start, radix: 16))+\(region.size / 1024)K"
-                guard let fileType = region.machOFileType else { return "unbacked-exec:\(location)" }
-                let name = region.installName.map { ":\($0)" } ?? ""
-                return "hidden-macho:\(machOFileTypeName(fileType))\(name)\(location)"
-            }
+
+        let hidden = unknown.compactMap { region -> String? in
+            guard let fileType = region.machOFileType else { return nil }
+            let name = region.installName.map { ":\($0.prefix(maxInstallNameLength))" } ?? ""
+            return "hidden-macho:\(machOFileTypeName(fileType))\(name)+\(region.size / 1024)K"
+        }
+        var hits = Array(hidden.prefix(maxHiddenMachO))
+        if hidden.count > maxHiddenMachO { hits.append("hidden-macho:more:\(hidden.count - maxHiddenMachO)") }
+
+        let unbacked = unknown.filter { $0.machOFileType == nil }
+        if !unbacked.isEmpty {
+            let totalKB = unbacked.reduce(UInt64(0)) { $0 + $1.size } / 1024
+            hits.append("unbacked-exec:\(unbacked.count)x+\(totalKB)K")
+        }
+        return hits
     }
+
+    /// Caps on attacker-influenced output, so a flood of regions or a long name cannot bloat
+    /// the payload.
+    static let maxHiddenMachO = 8
+    static let maxInstallNameLength = 64
 
     static func machOFileTypeName(_ fileType: UInt32) -> String {
         switch Int32(bitPattern: fileType) {
