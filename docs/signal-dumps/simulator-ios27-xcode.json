@@ -1,0 +1,22 @@
+{
+  "collectedAt" : "2026-12-06T15:45:06Z",
+  "debuggerAttached" : true,
+  "hardwareModel" : "arm64",
+  "hookIndicators" : [
+
+  ],
+  "installID" : "7D59E4A1…",
+  "isSimulator" : true,
+  "jailbreakIndicators" : [
+    "path:\/usr\/sbin\/sshd",
+    "dyld-insert-libraries"
+  ],
+  "osVersion" : "27.2",
+  "reinstallDetected" : false,
+  "repackagingIndicators" : [
+
+  ],
+  "schemaVersion" : 1,
+  "screenCaptured" : false,
+  "sdkVersion" : "0.1.0"
+}

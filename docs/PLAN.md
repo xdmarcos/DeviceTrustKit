@@ -97,7 +97,9 @@ XCFramework script, CI); everything below marked `[x]` is built and verified.
       a real device from the home screen, the Frida Gadget build, and two iOS versions if available.
       2026-12-04: second device and iOS version done: iPhone 16 Pro Max, iOS 27.2.1, from Xcode
       and from the home screen (`iphone16-ios27-xcode.json`, `iphone16-ios27-homescreen.json`).
-      Identical to iOS 26.7.3 except model and OS version. Still missing: simulator, Frida build.
+      Identical to iOS 26.7.3 except model and OS version. Frida dumps added with 1.6
+      (`iphone11-ios26-frida-*.json`). Simulator added 2026-12-06: iPhone 17 simulator, iOS 27.2,
+      run from Xcode with the debugger (`simulator-ios27-xcode.json`). All dumps captured.
 - [ ] Save the dumps in `docs/signal-dumps/` and ask Claude Code to compare them and explain
       every difference. Record in `docs/SPIKE.md` (Findings) what it caught, including anything
       I would have missed.
