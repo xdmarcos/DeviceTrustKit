@@ -18,7 +18,7 @@ XCFramework script, CI); everything below marked `[x]` is built and verified.
       `debuggerAttached: true`; launch it from the home screen and confirm `false`.
       Verified 2026-12-04 on an iPhone 11 Pro Max, iOS 26.7.3 (`docs/signal-dumps/device-*.json`).
       Surfaced two findings (see SPIKE.md): an Xcode-run false positive and a cryptid probe bug.
-- [ ] **1.6 Frida Gadget test (own app only, no jailbreak needed).**
+- [x] **1.6 Frida Gadget test (own app only, no jailbreak needed).**
       1. Download `frida-gadget-<version>-ios-universal.dylib.gz` from the Frida GitHub releases,
          `gunzip` it and save it as `DemoApp/Frida/FridaGadget.dylib` (gitignored).
       2. In Xcode, add it to the DemoApp target under *Frameworks, Libraries, and Embedded
@@ -35,7 +35,11 @@ XCFramework script, CI); everything below marked `[x]` is built and verified.
       normal launch (`docs/signal-dumps/iphone11-ios26-{homescreen,frida}-memscan.json`).
       Compact format verified the same day (no addresses, one `unbacked-exec` summary):
       `docs/signal-dumps/iphone11-ios26-{homescreen,xcode,frida}-memscan-compact.json`.
-      Still to do: step 5 (bypass).
+      Step 5 done 2026-12-06: `HookProbe.indicators` is an exported symbol; a 3-line Frida
+      `Interceptor.attach` swapping the return for `_swiftEmptyArrayStorage` empties
+      `hookIndicators` with the gadget still mapped, while `debuggerAttached` stays `true`
+      (`docs/signal-dumps/iphone11-ios26-frida-bypassed.json`). The lesson: score server-side,
+      bind to an App Attest assertion. 1.6 complete.
 
 ## Weekend 2: identity, attestation, behavior, distribution
 

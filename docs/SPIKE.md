@@ -179,6 +179,19 @@ SSL pinning, jailbreak checks and pentest remediation. What I had *not* done:
     launch and an Xcode-attached launch give `[]` (`iphone11-ios26-*-memscan-compact.json`).
   - So `debuggerAttached` alone cannot tell a developer's LLDB from Frida's debugger, but the
     memory scan can: Xcode's debugger leaves no unknown executable memory, Frida leaves ~27 MB.
+- **Bypassing the memory scan from the Frida REPL took three lines (plan 1.6, step 5):**
+  - The `.dynamic` framework exports `HookProbe.indicators(ProbeEnvironment) -> [String]` by name
+    (`$s14DeviceTrustKit9HookProbeO10indicatorsySaySSGAA0E11EnvironmentVFZ`). A Swift `[String]`
+    is one pointer (to the array's storage), so an empty array is just `_swiftEmptyArrayStorage`.
+    `Interceptor.attach(f, { onLeave(ret) { ret.replace(empty) } })` lets the scan run, then throws
+    its result away: `hookIndicators` goes empty while the gadget is still mapped
+    (`docs/signal-dumps/iphone11-ios26-frida-bypassed.json`).
+  - `debuggerAttached` stayed `true`: it is a different function, so hiding it needs a second hook.
+    Every client signal has this property: it is only as trustworthy as the process reporting it.
+  - This is the case for not trusting the device's own verdict: collect signals on the client, but
+    score them on the server, and bind the report to an App Attest assertion, which an in-process
+    hook cannot forge (the key lives in the Secure Enclave and signs a server challenge). Stripping
+    or inlining the symbol, or not shipping a `.dynamic` product, raises the bar but does not close it.
 - **Binary size (v0.1.0):** 148 KB for the device slice (arm64), 276 KB for the simulator
   slice (arm64 + x86_64), with library evolution on.
 
