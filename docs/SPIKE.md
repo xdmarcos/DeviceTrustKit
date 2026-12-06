@@ -156,6 +156,24 @@ SSL pinning, jailbreak checks and pentest remediation. What I had *not* done:
     `debuggerAttached: true`. HookProbe's image-name and port checks only cover the old
     dyld-loaded gadget; a debugger-injected one needs another detection, and server-side scoring
     must treat a debugger in a production build as high risk.
+- **A memory scan catches the debugger-injected gadget; its false positives only showed up on
+  real hardware (2026-12-06, iPhone 11 Pro Max, iOS 26.7.3):**
+  - HookProbe now walks executable memory (`vm_region_64`) and reports regions no loaded image
+    (or dyld itself) accounts for: `hidden-macho:` if the region starts with a Mach-O header,
+    `unbacked-exec:` otherwise.
+  - False positives fixed before trusting it: in the simulator, `dyld_sim` (a second linker no
+    image list names), skipped there only; on device, `libobjc-trampolines.dylib`, whose first
+    pages (header included) libobjc remaps for block trampolines. Aliases are now recognised by
+    LC_UUID matching a loaded image, not by name, because the name is attacker-controlled
+    (a renamed gadget is still reported, with a test). Clean home-screen launch: `hookIndicators`
+    empty (`docs/signal-dumps/iphone11-ios26-homescreen-memscan.json`).
+  - Under `frida -U -f` (`docs/signal-dumps/iphone11-ios26-frida-memscan.json`):
+    `hidden-macho:dylib:FridaGadget.dylib@…+32K` plus 868 `unbacked-exec` regions. 863 of them
+    are one contiguous block of 32K chunks, 26.9 MB, about the gadget's 28.7 MB `__TEXT`
+    (apparently mapped chunk by chunk by the injector); the other few are probably Frida's
+    runtime code. `debuggerAttached: true` as before.
+  - The raw list is a problem in itself: 869 entries, 33 KB, and every entry leaks an ASLR
+    address. Next change: drop addresses, summarise `unbacked-exec`, cap `hidden-macho`.
 - **Binary size (v0.1.0):** 148 KB for the device slice (arm64), 276 KB for the simulator
   slice (arm64 + x86_64), with library evolution on.
 

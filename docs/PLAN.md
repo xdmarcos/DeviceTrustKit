@@ -28,6 +28,12 @@ XCFramework script, CI); everything below marked `[x]` is built and verified.
       4. Collect signals. Expect `image:FridaGadget.dylib` and `port:27042` in `hookIndicators`.
       5. Try a bypass: hook `HookProbe.indicators` from the Frida REPL to return an empty array.
          Write down how easy it was; that is the argument for server-side scoring and App Attest.
+      Progress 2026-12-06 (iPhone 11 Pro Max, iOS 26.7.3, Frida 17.31.0): steps 3-4 do not work
+      as written on iOS 26 (the gadget needs Frida's debugger; see SPIKE.md); `frida -U -f` with
+      `--aux gadget=…` injects it instead, invisible to the name and port checks. The new
+      memory-scan check reports it (`hidden-macho:dylib:FridaGadget.dylib`) and is clean on a
+      normal launch (`docs/signal-dumps/iphone11-ios26-{homescreen,frida}-memscan.json`).
+      Still to do: compact the indicator format, then step 5 (bypass).
 
 ## Weekend 2: identity, attestation, behavior, distribution
 
