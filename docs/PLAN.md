@@ -113,8 +113,10 @@ XCFramework script, CI); everything below marked `[x]` is built and verified.
 ## Publish
 
 - [x] Create a public GitHub repo (github.com/xdmarcos/DeviceTrustKit), push, check the CI run passes (2026-12-04).
-- [ ] Add 2-3 lines and the repo link to the "Findings" section in `docs/SPIKE.md`, and use the
+- [x] Add 2-3 lines and the repo link to the "Findings" section in `docs/SPIKE.md`, and use the
       repo as evidence in applications and interviews (mobile SDK / device-integrity roles).
+      Done 2026-12-06: "In short" block at the top of SPIKE.md Findings. Visible on GitHub once
+      the local commits are pushed.
 
 ## Out of scope for the spike
 

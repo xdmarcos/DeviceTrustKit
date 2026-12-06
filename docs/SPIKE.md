@@ -59,6 +59,23 @@ SSL pinning, jailbreak checks and pentest remediation. What I had *not* done:
 
 ## Findings so far
 
+**In short** (code, tests and device evidence: https://github.com/xdmarcos/DeviceTrustKit):
+
+- Real devices (iPhone 11 Pro Max on iOS 26.7.3, iPhone 16 Pro Max on iOS 27.2.1) found what
+  the simulator and unit tests hid: a launch crash from a non-embedded dynamic SDK, a probe
+  reading the wrong Mach-O image, a reinstall flag consumed by the first call, and false
+  positives on the simulator and on hardware. Each was fixed with a regression test and
+  re-verified on a device.
+- On stock iOS 26, a Frida gadget injected by Frida's debugger evaded the name and port checks.
+  A memory scan for executable code without a loaded image caught it, and a three-line Frida
+  hook silenced the scan again. Comparing every dump with Claude Code then showed the silenced
+  report matched one from the older SDK, so `sdkVersion` now moves with every probe change.
+  Client signals are inputs to server-side scoring, bound to App Attest (attestations checked
+  by a Go verifier), not verdicts.
+- Behavior capture was redesigned from device evidence: one record per gesture instead of per
+  touch event keeps every tap through a scroll, cuts the payload ~23x, separates a phone in a
+  hand from one on a desk, and costs 0.26% of CPU samples with no measurable power difference.
+
 - **False positive on the simulator:** `jailbreakIndicators` reports `path:/usr/sbin/sshd`
   on the iOS Simulator, because the simulator sees the host Mac's filesystem and macOS
   ships `sshd`. Exactly why the server must weigh path hits together with `isSimulator`
