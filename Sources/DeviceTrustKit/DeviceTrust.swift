@@ -33,7 +33,11 @@ public enum DeviceTrust {
 
     @MainActor public static func startBehaviorCapture() { BehaviorCapture.shared.start() }
     @MainActor public static func stopBehaviorCapture() { BehaviorCapture.shared.stop() }
+    /// The gestures captured so far, without clearing them.
     @MainActor public static func behaviorSnapshot() -> BehaviorSnapshot { BehaviorCapture.shared.snapshot() }
+    /// The gestures captured since the last drain, then clears them: call it when sending to the
+    /// server, so each report carries only new gestures.
+    @MainActor public static func drainBehaviorSnapshot() -> BehaviorSnapshot { BehaviorCapture.shared.drain() }
 
     // Internal seam for tests.
     static func collectSignals(

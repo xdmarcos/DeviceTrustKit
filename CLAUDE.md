@@ -50,7 +50,8 @@ and say so.
   team set, App Attest entitlement (development) in `DemoApp/DemoApp/DemoApp.entitlements`,
   local package reference `../../DeviceTrustKit`, DeviceTrustKit **Embed & Sign** (without it the
   app crashes at launch on device; the simulator hides this).
-- Tests: Swift Testing in `Tests/DeviceTrustKitTests/ProbeTests.swift`, 27 test cases, all passing.
+- Tests: Swift Testing in `Tests/DeviceTrustKitTests/ProbeTests.swift` and `BehaviorTests.swift`,
+  38 test cases, all passing.
   Every system call goes through `ProbeEnvironment` so probes are pure and fakeable.
 - Code map:
   - `Sources/DeviceTrustKit/DeviceTrust.swift`: the whole public API, plus an internal
@@ -62,7 +63,10 @@ and say so.
     `knownCodeRanges`, `knownImageUUIDs`, `identity` reading LC_ID_DYLIB + LC_UUID from a header).
   - `Identity/DeviceIdentity.swift`: Keychain install ID, `DeviceIdentity.resolve`, and
     `LaunchIdentity` (resolves once per process).
-  - `Identity/AppAttest.swift`, `Behavior/BehaviorCapture.swift`, `Signals.swift` (schema v1).
+  - `Behavior/BehaviorCapture.swift`: pure `GestureTracker` (touch events → one `GestureSample`
+    per finger, `PoseStats` at touch-down; tested with fake fingers) plus the UIKit glue
+    (`UIWindow.sendEvent` swizzle, `event.touches(for: window)`).
+  - `Identity/AppAttest.swift`, `Signals.swift` (schema v1).
 - Binary size v0.1.0: 148 KB device slice, 276 KB simulator slice.
 
 ## Findings so far (details in SPIKE.md)

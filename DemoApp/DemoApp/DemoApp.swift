@@ -13,7 +13,7 @@ struct ContentView: View {
     @State private var attestStatus = ""
     /// Status line plus the raw values a server verifier needs, as JSON for the pasteboard.
     @State private var attestExport = ""
-    @State private var touchCount = 0
+    @State private var gestureCount = 0
 
     var body: some View {
         NavigationStack {
@@ -55,10 +55,10 @@ struct ContentView: View {
 
                     Divider()
 
-                    Text("Touches captured: \(touchCount)")
+                    Text("Gestures captured: \(gestureCount)")
                     HStack {
                         Button("Refresh behavior snapshot") {
-                            touchCount = DeviceTrust.behaviorSnapshot().touches.count
+                            gestureCount = DeviceTrust.behaviorSnapshot().gestures.count
                         }
                         .buttonStyle(.bordered)
                         Button("Copy behavior JSON") { copyBehavior() }
@@ -86,7 +86,7 @@ struct ContentView: View {
     /// Plan item 2.3: the raw behavior snapshot as JSON, for saving under docs/signal-dumps/.
     private func copyBehavior() {
         let snapshot = DeviceTrust.behaviorSnapshot()
-        touchCount = snapshot.touches.count
+        gestureCount = snapshot.gestures.count
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         UIPasteboard.general.string = (try? encoder.encode(snapshot))

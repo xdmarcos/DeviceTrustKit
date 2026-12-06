@@ -17,6 +17,7 @@ import DeviceTrustKit
 
 DeviceTrust.startBehaviorCapture()                       // once, at launch
 let signals = await DeviceTrust.collectSignals()         // send to your server
+let behavior = DeviceTrust.drainBehaviorSnapshot()       // gestures since the last drain
 let attestation = try await DeviceTrust.attest(challenge: serverChallenge)
 ```
 

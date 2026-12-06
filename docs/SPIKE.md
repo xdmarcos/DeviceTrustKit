@@ -35,9 +35,12 @@ SSL pinning, jailbreak checks and pentest remediation. What I had *not* done:
 5. **Testable probes.** Every system call goes through `ProbeEnvironment`, so each probe
    is a pure function with injected fakes (Swift Testing: 17 test cases, including a
    parameterized hooking-image test and Mach-O parsing on a synthetic header).
-6. **Privacy and battery first in behavior capture.** Touch samples keep timing,
-   pressure and contact size only, never coordinates or content. Motion is pull-based at
-   10 Hz instead of a 100 Hz handler.
+6. **Privacy and battery first in behavior capture.** Touches are aggregated per gesture
+   on the device (timing, move count, path length and net displacement relative to the
+   gesture's own start, contact size), never absolute coordinates, content or the boot clock.
+   Motion is pull-based at 10 Hz and read only at touch-down into running statistics.
+   (The first version kept one sample per touch event; the device dumps in Findings show why
+   that was replaced.)
 7. **Integration burden stays visible.** App Attest needs an entitlement on the *host
    app*, which an SDK cannot carry. That is documented as an integration step, not hidden.
 

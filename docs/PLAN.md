@@ -70,7 +70,11 @@ XCFramework script, CI); everything below marked `[x]` is built and verified.
       "Before" dumps with the unchanged SDK: `docs/signal-dumps/iphone11-ios26-behavior-before-taps.json`
       and `…-before-scroll.json`. The raw stream is mostly `moved`/`stationary` noise, one scroll
       evicts every tap, `force` is always 0, and timestamps leak boot time (SPIKE.md Findings).
-      Next: rework to per-gesture features (with tests), "after" dumps, then Instruments.
+      Rework done 2026-12-06: one `GestureSample` per finger (relative start, duration, move
+      count, path length, net displacement, max radius/force, cancelled), `stationary` repeats
+      dropped, 200 gestures + `droppedGestures`, pose statistics at touch-down, `drain()`;
+      11 new tests (38 total, all passing). Not yet verified on device.
+      Next: "after" dumps (same two flows), then Instruments.
 - [x] **2.4 XCFramework.** `scripts/build-xcframework.sh`: device + simulator slices, library
       evolution, `Modules/` fix, size report. Verified by type-checking an external consumer.
 - [x] **2.5 CI.** `.github/workflows/ci.yml`: tests on the iOS Simulator, builds the XCFramework
