@@ -64,7 +64,7 @@ XCFramework script, CI); everything below marked `[x]` is built and verified.
       COSE key == leaf key; both device attestations verify, tests cover a replayed challenge,
       another app, wrong environment, another key ID, expired leaf, truncated and tampered data.
       Not done: assertions (per-request `generateAssertion` + counter), receipt / fraud metric.
-- [ ] **2.3 Behavior capture.** Tap around the demo, refresh the snapshot, check touch samples.
+- [x] **2.3 Behavior capture.** Tap around the demo, refresh the snapshot, check touch samples.
       Measure battery/CPU cost with Instruments (Energy Log, Time Profiler) and record the numbers.
       Progress 2026-12-06 (iPhone 11 Pro Max, iOS 26.7.3): DemoApp gained *Copy behavior JSON*.
       "Before" dumps with the unchanged SDK: `docs/signal-dumps/iphone11-ios26-behavior-before-taps.json`
@@ -78,7 +78,11 @@ XCFramework script, CI); everything below marked `[x]` is built and verified.
       `docs/signal-dumps/iphone11-ios26-behavior-after-{taps,scroll,desk}.json`. Every tap kept
       through a scroll, held finger = one gesture, scroll payload ~23x smaller (2.9 KB vs 65 KB),
       pose spread 0.0009 g on a desk vs 0.03-0.13 g in a hand.
-      Next: Instruments (Time Profiler + power, capture on vs off).
+      Instruments 2026-12-06 (same phone, Release build, capture on vs off via the DemoApp toggle;
+      Xcode 27.2 has no Energy Log, so Power Profiler): the SDK's own touch work is 10 of 3904
+      Time Profiler samples (0.26%, ~10 ms CPU in a 23 s tap+scroll run); power shows no
+      difference above noise (7.9 vs 8.1 %/h system, app CPU impact 0.1 both, display dominates).
+      Numbers: `docs/signal-dumps/iphone11-ios26-behavior-instruments.md`. 2.3 complete.
 - [x] **2.4 XCFramework.** `scripts/build-xcframework.sh`: device + simulator slices, library
       evolution, `Modules/` fix, size report. Verified by type-checking an external consumer.
 - [x] **2.5 CI.** `.github/workflows/ci.yml`: tests on the iOS Simulator, builds the XCFramework

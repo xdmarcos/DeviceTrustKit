@@ -238,7 +238,21 @@ SSL pinning, jailbreak checks and pentest remediation. What I had *not* done:
     weigh, not a threshold for the client.
   - Two predictions were off and are recorded as such: the held finger made 22 moves, not ~50
     (finger steadiness varies), and the scroll path was 585 pt, not thousands (a gentle scroll).
-  - Still open for 2.3: the Instruments cost measurement.
+- **Behavior capture costs nothing measurable (plan 2.3, Instruments, 2026-12-06, iPhone 11 Pro
+  Max, iOS 26.7.3, Release build, capture on vs off):**
+  - Time Profiler: the SDK's own touch work (`BehaviorCapture.record` and below) is 10 of 3904
+    samples (0.26%) in a 23 s run of taps and scrolling. The swizzled `dtk_sendEvent` shows
+    21.9% *inclusive*, but only because it wraps the original `sendEvent`: read the subtree, not
+    the top frame.
+  - Half of those samples read `CMMotionManager.accelerometerData` (an Objective-C object
+    allocated per call) on every touch event, although the value is used only at touch-down.
+  - Power Profiler (60 s each): 7.9 %/h with capture on, 8.1 %/h off, app CPU impact 0.1 both,
+    display 2.9 vs 2.7. No difference above noise. The accelerometer's cost would sit in system
+    daemons, which this view does not attribute to the app.
+  - Tooling: Xcode 27.2 has no Energy Log template (Power Profiler replaces it), and
+    `xctrace symbolicate` resolved only part of the SDK frames; `atos` against the dSYM with the
+    load address taken from a frame's offset resolved the rest.
+    (`docs/signal-dumps/iphone11-ios26-behavior-instruments.md`)
 - **Binary size (v0.1.0):** 148 KB for the device slice (arm64), 276 KB for the simulator
   slice (arm64 + x86_64), with library evolution on.
 

@@ -14,6 +14,9 @@ struct ContentView: View {
     /// Status line plus the raw values a server verifier needs, as JSON for the pasteboard.
     @State private var attestExport = ""
     @State private var gestureCount = 0
+    /// Plan item 2.3: capture on vs off for Instruments. Persisted so "off" also holds from launch,
+    /// before the SDK's `sendEvent` swizzle is ever installed (a clean baseline).
+    @AppStorage("behaviorCaptureEnabled") private var captureEnabled = true
 
     var body: some View {
         NavigationStack {
@@ -55,6 +58,10 @@ struct ContentView: View {
 
                     Divider()
 
+                    Toggle("Behavior capture", isOn: $captureEnabled)
+                        .onChange(of: captureEnabled) { _, enabled in
+                            if enabled { DeviceTrust.startBehaviorCapture() } else { DeviceTrust.stopBehaviorCapture() }
+                        }
                     Text("Gestures captured: \(gestureCount)")
                     HStack {
                         Button("Refresh behavior snapshot") {
@@ -69,7 +76,7 @@ struct ContentView: View {
             }
             .navigationTitle("DeviceTrustKit")
             .task {
-                DeviceTrust.startBehaviorCapture()
+                if captureEnabled { DeviceTrust.startBehaviorCapture() }
                 await collect()
             }
         }
