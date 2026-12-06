@@ -66,6 +66,11 @@ XCFramework script, CI); everything below marked `[x]` is built and verified.
       Not done: assertions (per-request `generateAssertion` + counter), receipt / fraud metric.
 - [ ] **2.3 Behavior capture.** Tap around the demo, refresh the snapshot, check touch samples.
       Measure battery/CPU cost with Instruments (Energy Log, Time Profiler) and record the numbers.
+      Progress 2026-12-06 (iPhone 11 Pro Max, iOS 26.7.3): DemoApp gained *Copy behavior JSON*.
+      "Before" dumps with the unchanged SDK: `docs/signal-dumps/iphone11-ios26-behavior-before-taps.json`
+      and `…-before-scroll.json`. The raw stream is mostly `moved`/`stationary` noise, one scroll
+      evicts every tap, `force` is always 0, and timestamps leak boot time (SPIKE.md Findings).
+      Next: rework to per-gesture features (with tests), "after" dumps, then Instruments.
 - [x] **2.4 XCFramework.** `scripts/build-xcframework.sh`: device + simulator slices, library
       evolution, `Modules/` fix, size report. Verified by type-checking an external consumer.
 - [x] **2.5 CI.** `.github/workflows/ci.yml`: tests on the iOS Simulator, builds the XCFramework

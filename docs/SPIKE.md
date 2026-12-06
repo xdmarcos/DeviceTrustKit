@@ -192,6 +192,31 @@ SSL pinning, jailbreak checks and pentest remediation. What I had *not* done:
     score them on the server, and bind the report to an App Attest assertion, which an in-process
     hook cannot forge (the key lives in the Secure Enclave and signs a server challenge). Stripping
     or inlining the symbol, or not shipping a `.dynamic` product, raises the bar but does not close it.
+- **Behavior capture "before" dumps: the raw touch stream is mostly noise (plan 2.3,
+  2026-12-06, iPhone 11 Pro Max, iOS 26.7.3, home-screen launch, SDK unchanged):**
+  - Taps and two fingers (`docs/signal-dumps/iphone11-ios26-behavior-before-taps.json`, 114
+    samples): 10 single taps read cleanly (81-91 ms down, 375-516 ms apart), but only because
+    each `began` sits next to its own `ended`. A finger held "still" produced 54 `moved` samples
+    in 0.9 s (58% of the dump). With two fingers down, `allTouches` repeats the still finger as
+    `stationary` on every event (14 samples, 12 duplicated timestamps), and an `ended` cannot be
+    tied to a finger: samples carry no touch identity.
+  - Scroll flood (`…-behavior-before-scroll.json`, 500 samples): 10 taps then ~10 s of scrolling.
+    The buffer holds 489 `moved` (10.3 s), the scroll's `ended`, and 5 taps made after it (the
+    last is the Copy tap): the 10 taps *and* the scroll's own `began` were evicted. One gesture
+    took 98% of the buffer, at one sample per 16.6 ms (60 Hz). `majorRadius` switched between
+    24.2 and 36.3 mid-scroll. 65 KB pretty-printed, 42 KB minified. (A first scroll run, not
+    kept, gave the same picture: 497 `moved` over 9.6 s, taps and `began` evicted.)
+  - `force` is `0` in every sample (no 3D Touch on current iPhones). `majorRadius` takes only
+    3 values (24.2, 36.3, and 0 on every `ended`). Touch timestamps fall on an 8.3 ms grid.
+  - Timestamps are seconds since boot (`183648` s ≈ 51 h). Two separate launches (force-quit in
+    between) can be linked by that clock alone: an accidental fingerprint, sent in full.
+  - `motion` is one accelerometer reading: it gives the phone's pose (37-66° from flat across
+    the three runs, |g| ≈ 1.0) but nothing about whether a hand is holding it.
+  - Before this run, one attempt skipped the 10 taps by mistake, and nothing in the dump made
+    the gap obvious. A server can't tell what's missing either.
+  - Consequence: aggregate per gesture (ID, relative start, duration, move count, path length
+    and net displacement without coordinates), drop `stationary` repeats, use relative time,
+    and sample motion at touch-down into running statistics.
 - **Binary size (v0.1.0):** 148 KB for the device slice (arm64), 276 KB for the simulator
   slice (arm64 + x86_64), with library evolution on.
 
@@ -203,5 +228,9 @@ SSL pinning, jailbreak checks and pentest remediation. What I had *not* done:
   changing the frida-server port) and why App Attest, string obfuscation and inlining matter.
 - Why keychain persistence after uninstall is a platform behavior to re-verify on each
   iOS release, not a guarantee.
+- Behavior capture: I captured a "before" dump on a real device before redesigning. A finger
+  held still made 58% of the samples, one scroll pushed every tap out of a 500-sample buffer,
+  3D Touch force was always zero, and raw timestamps sent the boot time, which links separate
+  app launches. So: features per gesture, not raw events, and relative time.
 - How I'd evolve the API without breaking integrators: additive schema, library evolution,
   semantic versioning.

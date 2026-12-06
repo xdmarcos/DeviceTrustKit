@@ -56,10 +56,14 @@ struct ContentView: View {
                     Divider()
 
                     Text("Touches captured: \(touchCount)")
-                    Button("Refresh behavior snapshot") {
-                        touchCount = DeviceTrust.behaviorSnapshot().touches.count
+                    HStack {
+                        Button("Refresh behavior snapshot") {
+                            touchCount = DeviceTrust.behaviorSnapshot().touches.count
+                        }
+                        .buttonStyle(.bordered)
+                        Button("Copy behavior JSON") { copyBehavior() }
+                            .buttonStyle(.bordered)
                     }
-                    .buttonStyle(.bordered)
                 }
                 .padding()
             }
@@ -77,6 +81,16 @@ struct ContentView: View {
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         encoder.dateEncodingStrategy = .iso8601
         signalsJSON = (try? encoder.encode(signals)).flatMap { String(data: $0, encoding: .utf8) } ?? "encoding failed"
+    }
+
+    /// Plan item 2.3: the raw behavior snapshot as JSON, for saving under docs/signal-dumps/.
+    private func copyBehavior() {
+        let snapshot = DeviceTrust.behaviorSnapshot()
+        touchCount = snapshot.touches.count
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        UIPasteboard.general.string = (try? encoder.encode(snapshot))
+            .flatMap { String(data: $0, encoding: .utf8) } ?? "encoding failed"
     }
 
     private func attest() async {

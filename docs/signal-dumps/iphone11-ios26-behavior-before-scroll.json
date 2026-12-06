@@ -1,0 +1,3010 @@
+{
+  "motion" : {
+    "timestamp" : 184257.29778766667,
+    "x" : -0.039093017578125,
+    "y" : -0.6872406005859375,
+    "z" : -0.6276092529296875
+  },
+  "touches" : [
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.072186875
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.08858345833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.10529583335
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.12224029168
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.13874570833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.155294375
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.17183345833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.18860895833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.20533754167
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.22158779166
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.238283875
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.2551595
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.27183608332
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.28845325
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.305177625
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.321751875
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.3383265
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.35489825
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.37191766666
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.38825583333
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.4049395
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.421567375
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.43796620832
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.45466429167
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.47144291666
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.48818666665
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.5044715
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.52120441667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.53799533335
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.55458641666
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.57117770833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.58772283333
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.60461295833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.62126733334
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.63787108334
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.65433741666
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.6709515
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.68772141667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.70441633332
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.7211435
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.737645625
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.75417241667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.77062683334
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.78752358333
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.80414895833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.82064916668
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.83732191665
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.854223125
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.87057454168
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.88722170834
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.90375170833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.92041604166
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.937159375
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.95391508334
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.97045808332
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184247.987110125
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.00367241667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.02030654167
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.037029875
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.05373604168
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.07041441667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.086892625
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.103650125
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.12029254166
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.13689683334
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.15346658335
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.17018125
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.186839125
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.203575125
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.21999841667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.23680166667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.25320783333
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.269883
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.28670866668
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.303252875
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.31995545834
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.33654566668
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.3530775
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.369958625
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.38646454166
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.40315204166
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.41972029165
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.436412375
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.45308766665
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.46949558333
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.48624183334
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.50280841667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.51940491667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.53632975
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.55290991667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.56927291668
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.58594975
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.60264045832
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.61961970833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.63597779168
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.652627125
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.669181375
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.685885375
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.70256741668
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.71906675
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.73573754166
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.75250604167
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.76898770835
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.7858435
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.80219220833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.81906854166
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.835621375
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.85231258333
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.86908366668
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.88536908332
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.90208816668
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.91878683332
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.93534120833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.9521665
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.96869483334
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184248.98552
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184249.00205904167
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184249.01861225
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184249.03539116666
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184249.052034125
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184249.06841233332
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184249.08524954168
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184249.10185595835
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184249.11869108333
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184249.135068125
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184249.15169679167
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184249.16821683332
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184249.18488925
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184249.201723125
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184249.21812908334
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184249.23481641666
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184249.25144316666
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184249.2680485
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184249.28488120832
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184249.301425875
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184249.31807333333
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184249.33460666667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184249.35137670834
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184249.36818833332
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184249.38475683334
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184249.40124058333
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184249.41789525
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184249.43454454167
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184249.45136545834
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184249.46766966666
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184249.48441395833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184249.501057
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184249.51769770833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184249.534524625
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184249.55092954167
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184249.5676395
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184249.58402920834
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184249.60071720832
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184249.61760120833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184249.63408354166
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184249.65083508333
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184249.66739108332
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184249.6839885
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184249.70077420832
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184249.71736545835
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184249.73399066666
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184249.750548875
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184249.76713725
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184249.78398529167
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184249.80055429167
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184249.81715554168
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184249.83378254165
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184249.85048595833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184249.867284625
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184249.88365058333
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184249.90033408333
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184249.916968625
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184249.93375145833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184249.950385375
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184249.966775875
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184249.98343483332
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.0000815
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.01669891668
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.033572375
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.04995666665
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.06664208334
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.083350125
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.1001155
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.11687708335
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.13321566666
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.14994783333
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.166528625
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.183340125
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.19998133334
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.21652216668
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.23312545833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.249670375
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.266321875
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.28324283333
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.29976716667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.31625229167
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.332933875
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.34965775
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.36641845835
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.382828875
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.39949908335
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.41615029165
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.432824375
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.44973745834
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.46630175
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.48308091666
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.49943695834
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.51597241667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.53279725
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.54935895832
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.56588354165
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.58235616668
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.59892966668
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.61583666666
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.632431375
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.64932466668
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.66566641667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.68239
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.69914691665
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.71564220832
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.73239420835
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.74898941666
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.76561175
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.782368
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.799036125
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.882068
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.898556125
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.91515166668
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.93203654166
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.94895
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.96556733333
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.98213316666
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184250.998755
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.01520004167
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.03206583334
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.04855004165
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.06513795833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.08168358332
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.09847316667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.11546645834
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.13168954165
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.1484985
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.16499895832
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.18160933335
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.19823570835
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.214835
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.231379
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.2482545
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.264807875
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.28148241667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.29824058333
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.31478279165
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.33127816668
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.34803125
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.36470170834
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.38116658333
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.39791691667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.41448195835
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.431127125
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.44797525
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.46453083333
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.48108625
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.49771683334
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.51442141668
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.53108266665
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.54770416667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.56429429166
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.580880875
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.5975635
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.61437770832
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.63090208333
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.64748041666
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.66413483332
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.68070658334
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.69749425
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.71403095833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.73066783333
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.74737783332
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.76403566665
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.780715375
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.797153375
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.813782625
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.83034779166
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.847243625
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.86399070834
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.880455875
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184251.89712520834
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184251.91389029167
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184251.930378875
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184251.947271375
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184251.963678625
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184251.98029508334
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184251.99705441666
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.01378304168
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.03035825
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.04698845834
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.063771375
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.08019279168
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.09685779168
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.113707625
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.13031433334
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.14679720832
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.163445
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.18010733332
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.19729045834
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.21349179166
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.23030108333
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.246758875
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.26330591665
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.28004741666
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.2965125
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.31313154165
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.32979416667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.34639770834
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.36320270834
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.37975645834
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.39644995832
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.41306554168
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.4297925
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.44645570833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.46293991667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.479635375
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.49624870834
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.51303154166
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.52972545833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.546336375
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.56289033333
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.57952483333
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.59607970834
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.61282466666
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.62936479168
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.64624375
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.66271054166
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.67940066668
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.69617141667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.712676875
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.72945645833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.74589808335
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.762390375
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.779394
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.79587004168
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.81257633332
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.82899883334
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.84576920833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.86239270834
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.87898208332
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.89564633335
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.91243858333
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.928921375
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.945720625
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.96234283334
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.97893779166
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184252.99562695832
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184253.01241704167
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184253.02898654167
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184253.0455675
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184253.06225820835
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184253.07878541667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184253.09550175
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184253.11227704166
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184253.12869629168
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184253.145388625
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184253.162080125
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184253.17866141666
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184253.195553625
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184253.21185058332
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184253.22863575
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184253.24507879166
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184253.26190929167
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184253.27849820832
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184253.295014375
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184253.31184191667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184253.32836458334
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 1,
+      "timestamp" : 184253.3451975
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.36196591667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.37836045833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.39510595833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.41172008333
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.428397125
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.44516216667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.46165679165
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.47833595832
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.49499033333
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.51162566667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.52834125
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.54480470833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.56151325
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.57822870833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.59473433334
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.61159033334
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.62791595832
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.64456141667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.66131683334
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.677816
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.694454375
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.711193375
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.72773225
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.74427958333
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.76110520834
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.77786245834
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.794452
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.81108733334
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.827754375
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.84413025
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.86116675
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.87751441667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.89429941666
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.91088541667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.92737891668
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.94425658335
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.96063145832
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.97718958333
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184253.99400991667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.01069491668
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.027499375
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.04404729165
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.06076616666
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.07721504167
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.09377241667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.11069479166
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.1274045
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.14384766668
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.16042358332
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.177035375
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.19392220833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.21051929166
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.22711158334
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.24365295834
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.26041558333
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.277327625
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.29375679165
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.31041925
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.32697704167
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.34364470834
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.36037870834
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.37697595832
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.393549
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.41015820834
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.42692608334
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.443763875
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.46012479166
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.47675395833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.49343558334
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.51007045835
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.52686
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.54348183333
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.56009670833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.57661720834
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.59322
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.61005866667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.62662904165
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.643206125
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.65990558334
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.67673570834
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.69332154168
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.70982029167
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.726540375
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.743023875
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.75987625
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.77630483333
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.79303216666
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.80967316666
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.82619420832
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.84301691665
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.859661875
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.87623820832
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.89289895832
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.90933075
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.92601095833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.94302620835
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.959375125
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.97588129167
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184254.99281445832
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184255.00938429165
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184255.02621666668
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184255.04271566667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184255.05920754166
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184255.07580033335
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184255.09267216668
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184255.10959004165
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184255.12587541668
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184255.14262020832
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184255.15912016667
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184255.20927191665
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184255.24247183334
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184255.25914995832
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184255.27597291666
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184255.29237470834
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 36.32432270050049,
+      "phase" : 1,
+      "timestamp" : 184255.30072679167
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 0,
+      "phase" : 3,
+      "timestamp" : 184255.30899508332
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 0,
+      "timestamp" : 184256.27486491666
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 0,
+      "phase" : 3,
+      "timestamp" : 184256.34934925
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 0,
+      "timestamp" : 184256.599534125
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 0,
+      "phase" : 3,
+      "timestamp" : 184256.67380545833
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 0,
+      "timestamp" : 184256.85774258332
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 0,
+      "phase" : 3,
+      "timestamp" : 184256.94085983332
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 0,
+      "timestamp" : 184257.07419008334
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 0,
+      "phase" : 3,
+      "timestamp" : 184257.15684870834
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 24.216216802597046,
+      "phase" : 0,
+      "timestamp" : 184257.281503
+    },
+    {
+      "force" : 0,
+      "majorRadius" : 0,
+      "phase" : 3,
+      "timestamp" : 184257.34712404167
+    }
+  ]
+}
